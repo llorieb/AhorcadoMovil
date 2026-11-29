@@ -16,6 +16,8 @@ Casi 30 años después, el proyecto vuelve como una aplicación móvil nativa, m
   - Ciudades
   - Marcas de autos
   - Bandas de rock
+  - Equipos de fútbol
+  - Películas
 - Más de **1.000 palabras y expresiones** entre ambos idiomas.
 - Temporizador configurable: **15, 30, 45 o 60 segundos**.
 - Opción para arriesgar la palabra completa.
@@ -45,15 +47,15 @@ Si el idioma del dispositivo no es Español, la aplicación utiliza Inglés como
 
 ## Compatibilidad
 
-- Android 6.0 (API 23) o superior.
+- Android 7.0 (API 24) o superior.
 - Optimizado para teléfonos y tablets.
 - Diseño adaptable según el ancho y la altura disponibles.
 
 ## Estado del proyecto
 
-**Versión actual: 1.0.0**
+**Versión enviada al canal de prueba cerrada: 1.1.1**
 
-La aplicación se encuentra finalizada y preparada para su publicación en Google Play.
+Acceso para cuentas invitadas. [Unirse a la prueba](https://play.google.com/apps/testing/com.llorieb.ahorcado) · [Ficha en Google Play](https://play.google.com/store/apps/details?id=com.llorieb.ahorcado).
 
 [Página oficial de Ahorcado](https://llorieb.github.io/AhorcadoMovil/)
 

@@ -17,24 +17,4 @@
   if (repoLink && repoUrl !== "#") {
     repoLink.href = repoUrl;
   }
-
-  // Once the Google Play listing is public, paste the final URL here.
-  // Example:
-  // https://play.google.com/store/apps/details?id=com.llorieb.ahorcado
-  const playStoreUrl = "";
-
-  for (const id of ["playButton", "playButtonBottom"]) {
-    const button = document.getElementById(id);
-    if (!button) continue;
-
-    if (playStoreUrl) {
-      button.href = playStoreUrl;
-      button.classList.remove("store-button-disabled");
-      button.removeAttribute("aria-disabled");
-      const small = button.querySelector("small");
-      if (small) small.textContent = "Disponible en";
-    } else {
-      button.addEventListener("click", event => event.preventDefault());
-    }
-  }
 })();
