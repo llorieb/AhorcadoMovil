@@ -19,7 +19,7 @@
     <string name="category_movies">Movies</string>
     <string name="preferences_title">Settings</string>
     <string name="preferences_description">Choose the category, time and language for each game.</string>
-    <string name="time_per_game">Time per game</string>
+    <string name="time_per_game">Time per game (seconds)</string>
     <string name="language_label">Language</string>
     <string name="language_automatic">Automatic</string>
     <string name="language_spanish">Español</string>

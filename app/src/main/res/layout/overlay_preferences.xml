@@ -112,12 +112,49 @@
                         android:id="@+id/timeGroup"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp">
+                        android:layout_marginTop="2dp"
+                        android:orientation="horizontal">
 
-                        <RadioButton android:id="@+id/time15" android:layout_width="match_parent" android:layout_height="38dp" android:minHeight="0dp" android:gravity="center_vertical" android:paddingTop="0dp" android:paddingBottom="0dp" android:buttonTint="@color/primary_dark" android:textSize="13sp" android:text="@string/seconds_15" />
-                        <RadioButton android:id="@+id/time30" android:layout_width="match_parent" android:layout_height="38dp" android:minHeight="0dp" android:gravity="center_vertical" android:paddingTop="0dp" android:paddingBottom="0dp" android:buttonTint="@color/primary_dark" android:textSize="13sp" android:text="@string/seconds_30" />
-                        <RadioButton android:id="@+id/time45" android:layout_width="match_parent" android:layout_height="38dp" android:minHeight="0dp" android:gravity="center_vertical" android:paddingTop="0dp" android:paddingBottom="0dp" android:buttonTint="@color/primary_dark" android:textSize="13sp" android:text="@string/seconds_45" />
-                        <RadioButton android:id="@+id/time60" android:layout_width="match_parent" android:layout_height="38dp" android:minHeight="0dp" android:gravity="center_vertical" android:paddingTop="0dp" android:paddingBottom="0dp" android:buttonTint="@color/primary_dark" android:textSize="13sp" android:text="@string/seconds_60" />
+                        <RadioButton
+                            android:id="@+id/time15"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:minHeight="48dp"
+                            android:buttonTint="@color/primary_dark"
+                            android:text="15"
+                            android:contentDescription="@string/seconds_15"
+                            android:textSize="13sp" />
+                        <RadioButton
+                            android:id="@+id/time30"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:minHeight="48dp"
+                            android:buttonTint="@color/primary_dark"
+                            android:text="30"
+                            android:contentDescription="@string/seconds_30"
+                            android:textSize="13sp" />
+                        <RadioButton
+                            android:id="@+id/time45"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:minHeight="48dp"
+                            android:buttonTint="@color/primary_dark"
+                            android:text="45"
+                            android:contentDescription="@string/seconds_45"
+                            android:textSize="13sp" />
+                        <RadioButton
+                            android:id="@+id/time60"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:minHeight="48dp"
+                            android:buttonTint="@color/primary_dark"
+                            android:text="60"
+                            android:contentDescription="@string/seconds_60"
+                            android:textSize="13sp" />
                     </RadioGroup>
                 </LinearLayout>
 
@@ -146,7 +183,7 @@
 
                         <RadioButton
                             android:id="@+id/languageAutomatic"
-                            android:layout_width="0dp"
+                            android:layout_width="wrap_content"
                             android:layout_height="38dp"
                             android:layout_weight="1"
                             android:buttonTint="@color/primary_dark"
@@ -159,7 +196,7 @@
 
                         <RadioButton
                             android:id="@+id/languageSpanish"
-                            android:layout_width="0dp"
+                            android:layout_width="wrap_content"
                             android:layout_height="38dp"
                             android:layout_weight="1"
                             android:buttonTint="@color/primary_dark"
@@ -172,7 +209,7 @@
 
                         <RadioButton
                             android:id="@+id/languageEnglish"
-                            android:layout_width="0dp"
+                            android:layout_width="wrap_content"
                             android:layout_height="38dp"
                             android:layout_weight="1"
                             android:buttonTint="@color/primary_dark"

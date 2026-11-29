@@ -19,7 +19,7 @@
     <string name="category_movies">Películas</string>
     <string name="preferences_title">Preferencias</string>
     <string name="preferences_description">Elegí la categoría, el tiempo y el idioma para cada partida.</string>
-    <string name="time_per_game">Tiempo por partida</string>
+    <string name="time_per_game">Tiempo por partida (segundos)</string>
     <string name="language_label">Idioma</string>
     <string name="language_automatic">Automático</string>
     <string name="language_spanish">Español</string>
