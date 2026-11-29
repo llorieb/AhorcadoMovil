@@ -1096,3 +1096,863 @@ rock_band_138	rock_bands	en	CAIFANES
 rock_band_139	rock_bands	en	LOS TRES	
 rock_band_140	rock_bands	en	LEGIÃO URBANA	
 rock_band_141	rock_bands	en	TITÃS	
+football_001	football_teams	es	BOCA JUNIORS	
+football_002	football_teams	es	RIVER PLATE	
+football_003	football_teams	es	RACING CLUB	
+football_004	football_teams	es	INDEPENDIENTE	
+football_005	football_teams	es	SAN LORENZO	
+football_006	football_teams	es	VÉLEZ SARSFIELD	
+football_007	football_teams	es	HURACÁN	
+football_008	football_teams	es	ESTUDIANTES	
+football_009	football_teams	es	GIMNASIA LA PLATA	
+football_010	football_teams	es	ROSARIO CENTRAL	
+football_011	football_teams	es	NEWELL'S OLD BOYS	
+football_012	football_teams	es	ARGENTINOS JUNIORS	
+football_013	football_teams	es	TALLERES	
+football_014	football_teams	es	BELGRANO	
+football_015	football_teams	es	INSTITUTO	
+football_016	football_teams	es	LANÚS	
+football_017	football_teams	es	BANFIELD	
+football_018	football_teams	es	DEFENSA Y JUSTICIA	
+football_019	football_teams	es	TIGRE	
+football_020	football_teams	es	PLATENSE	
+football_021	football_teams	es	FERRO CARRIL OESTE	
+football_022	football_teams	es	CHACARITA JUNIORS	
+football_023	football_teams	es	QUILMES	
+football_024	football_teams	es	NUEVA CHICAGO	
+football_025	football_teams	es	ALL BOYS	
+football_026	football_teams	es	ATLANTA	
+football_027	football_teams	es	COLÓN	
+football_028	football_teams	es	UNIÓN DE SANTA FE	
+football_029	football_teams	es	GODOY CRUZ	
+football_030	football_teams	es	SAN MARTÍN DE TUCUMÁN	
+football_031	football_teams	es	ATLÉTICO TUCUMÁN	
+football_032	football_teams	es	CENTRAL CÓRDOBA	
+football_033	football_teams	es	SARMIENTO	
+football_034	football_teams	es	INDEPENDIENTE RIVADAVIA	
+football_035	football_teams	es	ALDOSIVI	
+football_036	football_teams	es	FLAMENGO	
+football_037	football_teams	es	FLUMINENSE	
+football_038	football_teams	es	VASCO DA GAMA	
+football_039	football_teams	es	BOTAFOGO	
+football_040	football_teams	es	CORINTHIANS	
+football_041	football_teams	es	PALMEIRAS	
+football_042	football_teams	es	SÃO PAULO	
+football_043	football_teams	es	SANTOS	
+football_044	football_teams	es	GRÊMIO	
+football_045	football_teams	es	INTERNACIONAL	
+football_046	football_teams	es	CRUZEIRO	
+football_047	football_teams	es	ATLÉTICO MINEIRO	
+football_048	football_teams	es	ATHLETICO PARANAENSE	
+football_049	football_teams	es	CORITIBA	
+football_050	football_teams	es	BAHIA	
+football_051	football_teams	es	SPORT RECIFE	
+football_052	football_teams	es	FORTALEZA	
+football_053	football_teams	es	CEARÁ	
+football_054	football_teams	es	PEÑAROL	
+football_055	football_teams	es	NACIONAL	
+football_056	football_teams	es	DEFENSOR SPORTING	
+football_057	football_teams	es	DANUBIO	
+football_058	football_teams	es	LIVERPOOL MONTEVIDEO	
+football_059	football_teams	es	MONTEVIDEO WANDERERS	
+football_060	football_teams	es	CERRO PORTEÑO	
+football_061	football_teams	es	OLIMPIA	
+football_062	football_teams	es	LIBERTAD	
+football_063	football_teams	es	GUARANÍ	
+football_064	football_teams	es	NACIONAL ASUNCIÓN	
+football_065	football_teams	es	SPORTIVO LUQUEÑO	
+football_066	football_teams	es	COLO COLO	
+football_067	football_teams	es	UNIVERSIDAD DE CHILE	
+football_068	football_teams	es	UNIVERSIDAD CATÓLICA	
+football_069	football_teams	es	COBRELOA	
+football_070	football_teams	es	PALESTINO	
+football_071	football_teams	es	UNIÓN ESPAÑOLA	
+football_072	football_teams	es	AUDAX ITALIANO	
+football_073	football_teams	es	EVERTON DE VIÑA DEL MAR	
+football_074	football_teams	es	HUACHIPATO	
+football_075	football_teams	es	ATLÉTICO NACIONAL	
+football_076	football_teams	es	MILLONARIOS	
+football_077	football_teams	es	AMÉRICA DE CALI	
+football_078	football_teams	es	DEPORTIVO CALI	
+football_079	football_teams	es	JUNIOR	
+football_080	football_teams	es	INDEPENDIENTE SANTA FE	
+football_081	football_teams	es	ONCE CALDAS	
+football_082	football_teams	es	DEPORTES TOLIMA	
+football_083	football_teams	es	INDEPENDIENTE MEDELLÍN	
+football_084	football_teams	es	ALIANZA LIMA	
+football_085	football_teams	es	UNIVERSITARIO	
+football_086	football_teams	es	SPORTING CRISTAL	
+football_087	football_teams	es	CIENCIANO	
+football_088	football_teams	es	MELGAR	
+football_089	football_teams	es	SPORT BOYS	
+football_090	football_teams	es	DEPORTIVO MUNICIPAL	
+football_091	football_teams	es	BARCELONA SC	
+football_092	football_teams	es	EMELEC	
+football_093	football_teams	es	LIGA DE QUITO	
+football_094	football_teams	es	INDEPENDIENTE DEL VALLE	
+football_095	football_teams	es	EL NACIONAL	
+football_096	football_teams	es	DEPORTIVO QUITO	
+football_097	football_teams	es	AUCAS	
+football_098	football_teams	es	BOLÍVAR	
+football_099	football_teams	es	THE STRONGEST	
+football_100	football_teams	es	JORGE WILSTERMANN	
+football_101	football_teams	es	CARACAS	
+football_102	football_teams	es	DEPORTIVO TÁCHIRA	
+football_103	football_teams	es	AMÉRICA	
+football_104	football_teams	es	CHIVAS GUADALAJARA	
+football_105	football_teams	es	CRUZ AZUL	
+football_106	football_teams	es	PUMAS UNAM	
+football_107	football_teams	es	MONTERREY	
+football_108	football_teams	es	TIGRES UANL	
+football_109	football_teams	es	INTER MIAMI	
+football_110	football_teams	es	LOS ANGELES GALAXY	
+football_111	football_teams	es	SEATTLE SOUNDERS	
+football_112	football_teams	es	NEW YORK CITY	
+football_113	football_teams	es	REAL MADRID	
+football_114	football_teams	es	BARCELONA	
+football_115	football_teams	es	ATLÉTICO DE MADRID	
+football_116	football_teams	es	ATHLETIC BILBAO	
+football_117	football_teams	es	SEVILLA	
+football_118	football_teams	es	VALENCIA	
+football_119	football_teams	es	VILLARREAL	
+football_120	football_teams	es	REAL SOCIEDAD	
+football_121	football_teams	es	REAL BETIS	
+football_122	football_teams	es	CELTA DE VIGO	
+football_123	football_teams	es	DEPORTIVO LA CORUÑA	
+football_124	football_teams	es	MÁLAGA	
+football_125	football_teams	es	MANCHESTER UNITED	
+football_126	football_teams	es	MANCHESTER CITY	
+football_127	football_teams	es	LIVERPOOL	
+football_128	football_teams	es	ARSENAL	
+football_129	football_teams	es	CHELSEA	
+football_130	football_teams	es	TOTTENHAM	
+football_131	football_teams	es	NEWCASTLE UNITED	
+football_132	football_teams	es	ASTON VILLA	
+football_133	football_teams	es	EVERTON	
+football_134	football_teams	es	WEST HAM	
+football_135	football_teams	es	LEICESTER CITY	
+football_136	football_teams	es	LEEDS UNITED	
+football_137	football_teams	es	NOTTINGHAM FOREST	
+football_138	football_teams	es	WOLVERHAMPTON	
+football_139	football_teams	es	JUVENTUS	
+football_140	football_teams	es	INTER	
+football_141	football_teams	es	MILAN	
+football_142	football_teams	es	ROMA	
+football_143	football_teams	es	LAZIO	
+football_144	football_teams	es	NAPOLI	
+football_145	football_teams	es	FIORENTINA	
+football_146	football_teams	es	ATALANTA	
+football_147	football_teams	es	TORINO	
+football_148	football_teams	es	BOLOGNA	
+football_149	football_teams	es	PARMA	
+football_150	football_teams	es	SAMPDORIA	
+football_151	football_teams	es	BAYERN MÚNICH	
+football_152	football_teams	es	BORUSSIA DORTMUND	
+football_153	football_teams	es	BAYER LEVERKUSEN	
+football_154	football_teams	es	RB LEIPZIG	
+football_155	football_teams	es	SCHALKE 04	
+football_156	football_teams	es	WERDER BREMEN	
+football_157	football_teams	es	EINTRACHT FRANKFURT	
+football_158	football_teams	es	STUTTGART	
+football_159	football_teams	es	HAMBURGO	
+football_160	football_teams	es	PARIS SAINT GERMAIN	
+football_161	football_teams	es	OLYMPIQUE DE MARSELLA	
+football_162	football_teams	es	OLYMPIQUE DE LYON	
+football_163	football_teams	es	MÓNACO	
+football_164	football_teams	es	LILLE	
+football_165	football_teams	es	NANTES	
+football_166	football_teams	es	BORDEAUX	
+football_167	football_teams	es	SAINT ÉTIENNE	
+football_168	football_teams	es	BENFICA	
+football_169	football_teams	es	PORTO	
+football_170	football_teams	es	SPORTING LISBOA	
+football_171	football_teams	es	AJAX	
+football_172	football_teams	es	PSV EINDHOVEN	
+football_173	football_teams	es	FEYENOORD	
+football_174	football_teams	es	CELTIC	
+football_175	football_teams	es	RANGERS	
+football_176	football_teams	es	ANDERLECHT	
+football_177	football_teams	es	BRUJAS	
+football_178	football_teams	es	GALATASARAY	
+football_179	football_teams	es	FENERBAHÇE	
+football_180	football_teams	es	OLYMPIACOS	
+football_001	football_teams	en	BOCA JUNIORS	
+football_002	football_teams	en	RIVER PLATE	
+football_003	football_teams	en	RACING CLUB	
+football_004	football_teams	en	INDEPENDIENTE	
+football_005	football_teams	en	SAN LORENZO	
+football_006	football_teams	en	VÉLEZ SARSFIELD	
+football_007	football_teams	en	HURACÁN	
+football_008	football_teams	en	ESTUDIANTES	
+football_009	football_teams	en	GIMNASIA LA PLATA	
+football_010	football_teams	en	ROSARIO CENTRAL	
+football_011	football_teams	en	NEWELL'S OLD BOYS	
+football_012	football_teams	en	ARGENTINOS JUNIORS	
+football_013	football_teams	en	TALLERES	
+football_014	football_teams	en	BELGRANO	
+football_015	football_teams	en	INSTITUTO	
+football_016	football_teams	en	LANÚS	
+football_017	football_teams	en	BANFIELD	
+football_018	football_teams	en	DEFENSA Y JUSTICIA	
+football_019	football_teams	en	TIGRE	
+football_020	football_teams	en	PLATENSE	
+football_021	football_teams	en	FERRO CARRIL OESTE	
+football_022	football_teams	en	CHACARITA JUNIORS	
+football_023	football_teams	en	QUILMES	
+football_024	football_teams	en	NUEVA CHICAGO	
+football_025	football_teams	en	ALL BOYS	
+football_026	football_teams	en	ATLANTA	
+football_027	football_teams	en	COLÓN	
+football_028	football_teams	en	UNIÓN DE SANTA FE	
+football_029	football_teams	en	GODOY CRUZ	
+football_030	football_teams	en	SAN MARTÍN DE TUCUMÁN	
+football_031	football_teams	en	ATLÉTICO TUCUMÁN	
+football_032	football_teams	en	CENTRAL CÓRDOBA	
+football_033	football_teams	en	SARMIENTO	
+football_034	football_teams	en	INDEPENDIENTE RIVADAVIA	
+football_035	football_teams	en	ALDOSIVI	
+football_036	football_teams	en	FLAMENGO	
+football_037	football_teams	en	FLUMINENSE	
+football_038	football_teams	en	VASCO DA GAMA	
+football_039	football_teams	en	BOTAFOGO	
+football_040	football_teams	en	CORINTHIANS	
+football_041	football_teams	en	PALMEIRAS	
+football_042	football_teams	en	SÃO PAULO	
+football_043	football_teams	en	SANTOS	
+football_044	football_teams	en	GRÊMIO	
+football_045	football_teams	en	INTERNACIONAL	
+football_046	football_teams	en	CRUZEIRO	
+football_047	football_teams	en	ATLÉTICO MINEIRO	
+football_048	football_teams	en	ATHLETICO PARANAENSE	
+football_049	football_teams	en	CORITIBA	
+football_050	football_teams	en	BAHIA	
+football_051	football_teams	en	SPORT RECIFE	
+football_052	football_teams	en	FORTALEZA	
+football_053	football_teams	en	CEARÁ	
+football_054	football_teams	en	PEÑAROL	
+football_055	football_teams	en	NACIONAL	
+football_056	football_teams	en	DEFENSOR SPORTING	
+football_057	football_teams	en	DANUBIO	
+football_058	football_teams	en	LIVERPOOL MONTEVIDEO	
+football_059	football_teams	en	MONTEVIDEO WANDERERS	
+football_060	football_teams	en	CERRO PORTEÑO	
+football_061	football_teams	en	OLIMPIA	
+football_062	football_teams	en	LIBERTAD	
+football_063	football_teams	en	GUARANÍ	
+football_064	football_teams	en	NACIONAL ASUNCIÓN	
+football_065	football_teams	en	SPORTIVO LUQUEÑO	
+football_066	football_teams	en	COLO COLO	
+football_067	football_teams	en	UNIVERSIDAD DE CHILE	
+football_068	football_teams	en	UNIVERSIDAD CATÓLICA	
+football_069	football_teams	en	COBRELOA	
+football_070	football_teams	en	PALESTINO	
+football_071	football_teams	en	UNIÓN ESPAÑOLA	
+football_072	football_teams	en	AUDAX ITALIANO	
+football_073	football_teams	en	EVERTON DE VIÑA DEL MAR	
+football_074	football_teams	en	HUACHIPATO	
+football_075	football_teams	en	ATLÉTICO NACIONAL	
+football_076	football_teams	en	MILLONARIOS	
+football_077	football_teams	en	AMÉRICA DE CALI	
+football_078	football_teams	en	DEPORTIVO CALI	
+football_079	football_teams	en	JUNIOR	
+football_080	football_teams	en	INDEPENDIENTE SANTA FE	
+football_081	football_teams	en	ONCE CALDAS	
+football_082	football_teams	en	DEPORTES TOLIMA	
+football_083	football_teams	en	INDEPENDIENTE MEDELLÍN	
+football_084	football_teams	en	ALIANZA LIMA	
+football_085	football_teams	en	UNIVERSITARIO	
+football_086	football_teams	en	SPORTING CRISTAL	
+football_087	football_teams	en	CIENCIANO	
+football_088	football_teams	en	MELGAR	
+football_089	football_teams	en	SPORT BOYS	
+football_090	football_teams	en	DEPORTIVO MUNICIPAL	
+football_091	football_teams	en	BARCELONA SC	
+football_092	football_teams	en	EMELEC	
+football_093	football_teams	en	LIGA DE QUITO	
+football_094	football_teams	en	INDEPENDIENTE DEL VALLE	
+football_095	football_teams	en	EL NACIONAL	
+football_096	football_teams	en	DEPORTIVO QUITO	
+football_097	football_teams	en	AUCAS	
+football_098	football_teams	en	BOLÍVAR	
+football_099	football_teams	en	THE STRONGEST	
+football_100	football_teams	en	JORGE WILSTERMANN	
+football_101	football_teams	en	CARACAS	
+football_102	football_teams	en	DEPORTIVO TÁCHIRA	
+football_103	football_teams	en	AMÉRICA	
+football_104	football_teams	en	CHIVAS GUADALAJARA	
+football_105	football_teams	en	CRUZ AZUL	
+football_106	football_teams	en	PUMAS UNAM	
+football_107	football_teams	en	MONTERREY	
+football_108	football_teams	en	TIGRES UANL	
+football_109	football_teams	en	INTER MIAMI	
+football_110	football_teams	en	LOS ANGELES GALAXY	
+football_111	football_teams	en	SEATTLE SOUNDERS	
+football_112	football_teams	en	NEW YORK CITY	
+football_113	football_teams	en	REAL MADRID	
+football_114	football_teams	en	BARCELONA	
+football_115	football_teams	en	ATLÉTICO DE MADRID	
+football_116	football_teams	en	ATHLETIC BILBAO	
+football_117	football_teams	en	SEVILLA	
+football_118	football_teams	en	VALENCIA	
+football_119	football_teams	en	VILLARREAL	
+football_120	football_teams	en	REAL SOCIEDAD	
+football_121	football_teams	en	REAL BETIS	
+football_122	football_teams	en	CELTA DE VIGO	
+football_123	football_teams	en	DEPORTIVO LA CORUÑA	
+football_124	football_teams	en	MÁLAGA	
+football_125	football_teams	en	MANCHESTER UNITED	
+football_126	football_teams	en	MANCHESTER CITY	
+football_127	football_teams	en	LIVERPOOL	
+football_128	football_teams	en	ARSENAL	
+football_129	football_teams	en	CHELSEA	
+football_130	football_teams	en	TOTTENHAM	
+football_131	football_teams	en	NEWCASTLE UNITED	
+football_132	football_teams	en	ASTON VILLA	
+football_133	football_teams	en	EVERTON	
+football_134	football_teams	en	WEST HAM	
+football_135	football_teams	en	LEICESTER CITY	
+football_136	football_teams	en	LEEDS UNITED	
+football_137	football_teams	en	NOTTINGHAM FOREST	
+football_138	football_teams	en	WOLVERHAMPTON	
+football_139	football_teams	en	JUVENTUS	
+football_140	football_teams	en	INTER	
+football_141	football_teams	en	MILAN	
+football_142	football_teams	en	ROMA	
+football_143	football_teams	en	LAZIO	
+football_144	football_teams	en	NAPOLI	
+football_145	football_teams	en	FIORENTINA	
+football_146	football_teams	en	ATALANTA	
+football_147	football_teams	en	TORINO	
+football_148	football_teams	en	BOLOGNA	
+football_149	football_teams	en	PARMA	
+football_150	football_teams	en	SAMPDORIA	
+football_151	football_teams	en	BAYERN MÚNICH	
+football_152	football_teams	en	BORUSSIA DORTMUND	
+football_153	football_teams	en	BAYER LEVERKUSEN	
+football_154	football_teams	en	RB LEIPZIG	
+football_155	football_teams	en	SCHALKE 04	
+football_156	football_teams	en	WERDER BREMEN	
+football_157	football_teams	en	EINTRACHT FRANKFURT	
+football_158	football_teams	en	STUTTGART	
+football_159	football_teams	en	HAMBURGO	
+football_160	football_teams	en	PARIS SAINT GERMAIN	
+football_161	football_teams	en	OLYMPIQUE DE MARSELLA	
+football_162	football_teams	en	OLYMPIQUE DE LYON	
+football_163	football_teams	en	MÓNACO	
+football_164	football_teams	en	LILLE	
+football_165	football_teams	en	NANTES	
+football_166	football_teams	en	BORDEAUX	
+football_167	football_teams	en	SAINT ÉTIENNE	
+football_168	football_teams	en	BENFICA	
+football_169	football_teams	en	PORTO	
+football_170	football_teams	en	SPORTING LISBOA	
+football_171	football_teams	en	AJAX	
+football_172	football_teams	en	PSV EINDHOVEN	
+football_173	football_teams	en	FEYENOORD	
+football_174	football_teams	en	CELTIC	
+football_175	football_teams	en	RANGERS	
+football_176	football_teams	en	ANDERLECHT	
+football_177	football_teams	en	BRUJAS	
+football_178	football_teams	en	GALATASARAY	
+football_179	football_teams	en	FENERBAHÇE	
+football_180	football_teams	en	OLYMPIACOS	
+movie_001	movies	es	EL PADRINO	THE GODFATHER
+movie_002	movies	es	EL PADRINO II	THE GODFATHER PART II
+movie_003	movies	es	CASABLANCA	
+movie_004	movies	es	PSICOSIS	PSYCHO
+movie_005	movies	es	VÉRTIGO	VERTIGO
+movie_006	movies	es	CIUDADANO KANE	CITIZEN KANE
+movie_007	movies	es	LO QUE EL VIENTO SE LLEVÓ	GONE WITH THE WIND
+movie_008	movies	es	BEN HUR	
+movie_009	movies	es	LAWRENCE DE ARABIA	LAWRENCE OF ARABIA
+movie_010	movies	es	DOCE HOMBRES EN PUGNA	12 ANGRY MEN
+movie_011	movies	es	CANTANDO BAJO LA LLUVIA	SINGIN' IN THE RAIN
+movie_012	movies	es	UNA EVA Y DOS ADANES	SOME LIKE IT HOT
+movie_013	movies	es	EL APARTAMENTO	THE APARTMENT
+movie_014	movies	es	TAXI DRIVER	
+movie_015	movies	es	TIBURÓN	JAWS
+movie_016	movies	es	ROCKY	
+movie_017	movies	es	APOCALYPSE NOW	
+movie_018	movies	es	EL RESPLANDOR	THE SHINING
+movie_019	movies	es	LA NARANJA MECÁNICA	A CLOCKWORK ORANGE
+movie_020	movies	es	CHINATOWN	
+movie_021	movies	es	TORO SALVAJE	RAGING BULL
+movie_022	movies	es	SCARFACE	
+movie_023	movies	es	LOS INTOCABLES	THE UNTOUCHABLES
+movie_024	movies	es	BUENOS MUCHACHOS	GOODFELLAS
+movie_025	movies	es	CASINO	
+movie_026	movies	es	ÉRASE UNA VEZ EN AMÉRICA	ONCE UPON A TIME IN AMERICA
+movie_027	movies	es	EL FRANCOTIRADOR	THE DEER HUNTER
+movie_028	movies	es	PLATOON	
+movie_029	movies	es	NACIDO PARA MATAR	FULL METAL JACKET
+movie_030	movies	es	RAIN MAN	
+movie_031	movies	es	VOLVER AL FUTURO	BACK TO THE FUTURE
+movie_032	movies	es	VOLVER AL FUTURO II	BACK TO THE FUTURE PART II
+movie_033	movies	es	LOS CAZAFANTASMAS	GHOSTBUSTERS
+movie_034	movies	es	GREMLINS	
+movie_035	movies	es	E.T. EL EXTRATERRESTRE	E.T. THE EXTRA TERRESTRIAL
+movie_036	movies	es	LOS GOONIES	THE GOONIES
+movie_037	movies	es	TOP GUN	
+movie_038	movies	es	COCODRILO DUNDEE	CROCODILE DUNDEE
+movie_039	movies	es	DURO DE MATAR	DIE HARD
+movie_040	movies	es	ARMA MORTAL	LETHAL WEAPON
+movie_041	movies	es	ROBOCOP	
+movie_042	movies	es	TERMINATOR	THE TERMINATOR
+movie_043	movies	es	TERMINATOR 2 EL JUICIO FINAL	TERMINATOR 2 JUDGMENT DAY
+movie_044	movies	es	ALIEN EL OCTAVO PASAJERO	ALIEN
+movie_045	movies	es	ALIENS EL REGRESO	ALIENS
+movie_046	movies	es	DEPREDADOR	PREDATOR
+movie_047	movies	es	EL SILENCIO DE LOS INOCENTES	THE SILENCE OF THE LAMBS
+movie_048	movies	es	SEVEN LOS SIETE PECADOS CAPITALES	SEVEN
+movie_049	movies	es	TIEMPOS VIOLENTOS	PULP FICTION
+movie_050	movies	es	PERROS DE LA CALLE	RESERVOIR DOGS
+movie_051	movies	es	FORREST GUMP	
+movie_052	movies	es	CORAZÓN VALIENTE	BRAVEHEART
+movie_053	movies	es	GLADIADOR	GLADIATOR
+movie_054	movies	es	RESCATANDO AL SOLDADO RYAN	SAVING PRIVATE RYAN
+movie_055	movies	es	LA LISTA DE SCHINDLER	SCHINDLER'S LIST
+movie_056	movies	es	EL SHOW DE TRUMAN	THE TRUMAN SHOW
+movie_057	movies	es	MILAGROS INESPERADOS	THE GREEN MILE
+movie_058	movies	es	SEXTO SENTIDO	THE SIXTH SENSE
+movie_059	movies	es	BELLEZA AMERICANA	AMERICAN BEAUTY
+movie_060	movies	es	EL CLUB DE LA PELEA	FIGHT CLUB
+movie_061	movies	es	EL GRAN LEBOWSKI	THE BIG LEBOWSKI
+movie_062	movies	es	FARGO	
+movie_063	movies	es	FUEGO CONTRA FUEGO	HEAT
+movie_064	movies	es	LOS SOSPECHOSOS DE SIEMPRE	THE USUAL SUSPECTS
+movie_065	movies	es	LA ROCA	THE ROCK
+movie_066	movies	es	CON AIR	
+movie_067	movies	es	MÁXIMA VELOCIDAD	SPEED
+movie_068	movies	es	EL FUGITIVO	THE FUGITIVE
+movie_069	movies	es	MISIÓN IMPOSIBLE	MISSION IMPOSSIBLE
+movie_070	movies	es	DÍA DE LA INDEPENDENCIA	INDEPENDENCE DAY
+movie_071	movies	es	ARMAGEDDON	
+movie_072	movies	es	IMPACTO PROFUNDO	DEEP IMPACT
+movie_073	movies	es	HOMBRES DE NEGRO	MEN IN BLACK
+movie_074	movies	es	JURASSIC PARK	
+movie_075	movies	es	TITANIC	
+movie_076	movies	es	MENTIRAS VERDADERAS	TRUE LIES
+movie_077	movies	es	EL GUARDAESPALDAS	THE BODYGUARD
+movie_078	movies	es	MUJER BONITA	PRETTY WOMAN
+movie_079	movies	es	GHOST LA SOMBRA DEL AMOR	GHOST
+movie_080	movies	es	MATRIX	THE MATRIX
+movie_081	movies	es	MATRIX RECARGADO	THE MATRIX RELOADED
+movie_082	movies	es	STAR WARS	
+movie_083	movies	es	EL IMPERIO CONTRAATACA	THE EMPIRE STRIKES BACK
+movie_084	movies	es	EL RETORNO DEL JEDI	RETURN OF THE JEDI
+movie_085	movies	es	LA AMENAZA FANTASMA	THE PHANTOM MENACE
+movie_086	movies	es	EL ATAQUE DE LOS CLONES	ATTACK OF THE CLONES
+movie_087	movies	es	LA VENGANZA DE LOS SITH	REVENGE OF THE SITH
+movie_088	movies	es	ROGUE ONE	
+movie_089	movies	es	EL DESPERTAR DE LA FUERZA	THE FORCE AWAKENS
+movie_090	movies	es	BLADE RUNNER	
+movie_091	movies	es	BLADE RUNNER 2049	
+movie_092	movies	es	2001 ODISEA DEL ESPACIO	2001 A SPACE ODYSSEY
+movie_093	movies	es	DUNA	DUNE
+movie_094	movies	es	DUNA PARTE DOS	DUNE PART TWO
+movie_095	movies	es	INTERESTELAR	INTERSTELLAR
+movie_096	movies	es	EL ORIGEN	INCEPTION
+movie_097	movies	es	GRAVEDAD	GRAVITY
+movie_098	movies	es	MISIÓN RESCATE	THE MARTIAN
+movie_099	movies	es	CONTACTO	CONTACT
+movie_100	movies	es	MINORITY REPORT	
+movie_101	movies	es	YO ROBOT	I ROBOT
+movie_102	movies	es	EX MACHINA	
+movie_103	movies	es	EL QUINTO ELEMENTO	THE FIFTH ELEMENT
+movie_104	movies	es	DOCE MONOS	TWELVE MONKEYS
+movie_105	movies	es	EL PLANETA DE LOS SIMIOS	PLANET OF THE APES
+movie_106	movies	es	AVATAR	
+movie_107	movies	es	AVATAR EL CAMINO DEL AGUA	AVATAR THE WAY OF WATER
+movie_108	movies	es	EL SEÑOR DE LOS ANILLOS LA COMUNIDAD DEL ANILLO	THE LORD OF THE RINGS THE FELLOWSHIP OF THE RING
+movie_109	movies	es	EL SEÑOR DE LOS ANILLOS LAS DOS TORRES	THE LORD OF THE RINGS THE TWO TOWERS
+movie_110	movies	es	EL SEÑOR DE LOS ANILLOS EL RETORNO DEL REY	THE LORD OF THE RINGS THE RETURN OF THE KING
+movie_111	movies	es	EL HOBBIT UN VIAJE INESPERADO	THE HOBBIT AN UNEXPECTED JOURNEY
+movie_112	movies	es	HARRY POTTER Y EL CÁLIZ DE FUEGO	HARRY POTTER AND THE GOBLET OF FIRE
+movie_113	movies	es	HARRY POTTER Y LA PIEDRA FILOSOFAL	HARRY POTTER AND THE PHILOSOPHER'S STONE
+movie_114	movies	es	HARRY POTTER Y LA CÁMARA SECRETA	HARRY POTTER AND THE CHAMBER OF SECRETS
+movie_115	movies	es	HARRY POTTER Y EL PRISIONERO DE AZKABAN	HARRY POTTER AND THE PRISONER OF AZKABAN
+movie_116	movies	es	LAS CRÓNICAS DE NARNIA	THE CHRONICLES OF NARNIA
+movie_117	movies	es	PIRATAS DEL CARIBE LA MALDICIÓN DEL PERLA NEGRA	PIRATES OF THE CARIBBEAN THE CURSE OF THE BLACK PEARL
+movie_118	movies	es	EL LABERINTO DEL FAUNO	PAN'S LABYRINTH
+movie_119	movies	es	BATMAN	
+movie_120	movies	es	BATMAN REGRESA	BATMAN RETURNS
+movie_121	movies	es	BATMAN INICIA	BATMAN BEGINS
+movie_122	movies	es	BATMAN EL CABALLERO DE LA NOCHE	THE DARK KNIGHT
+movie_123	movies	es	THE BATMAN	
+movie_124	movies	es	SUPERMAN	
+movie_125	movies	es	SPIDER MAN	
+movie_126	movies	es	SPIDER MAN 2	
+movie_127	movies	es	IRON MAN	
+movie_128	movies	es	LOS VENGADORES	THE AVENGERS
+movie_129	movies	es	AVENGERS INFINITY WAR	
+movie_130	movies	es	AVENGERS ENDGAME	
+movie_131	movies	es	CAPITÁN AMÉRICA EL PRIMER VENGADOR	CAPTAIN AMERICA THE FIRST AVENGER
+movie_132	movies	es	GUARDIANES DE LA GALAXIA	GUARDIANS OF THE GALAXY
+movie_133	movies	es	PANTERA NEGRA	BLACK PANTHER
+movie_134	movies	es	DEADPOOL	
+movie_135	movies	es	LOGAN	
+movie_136	movies	es	X MEN	
+movie_137	movies	es	WATCHMEN	
+movie_138	movies	es	JOKER	
+movie_139	movies	es	SIN CONTROL JOHN WICK	JOHN WICK
+movie_140	movies	es	KILL BILL	
+movie_141	movies	es	MAD MAX	
+movie_142	movies	es	MAD MAX FURIA EN EL CAMINO	MAD MAX FURY ROAD
+movie_143	movies	es	RAMBO	
+movie_144	movies	es	COMANDO	COMMANDO
+movie_145	movies	es	ROCKY IV	
+movie_146	movies	es	CREED CORAZÓN DE CAMPEÓN	CREED
+movie_147	movies	es	BÚSQUEDA IMPLACABLE	TAKEN
+movie_148	movies	es	EL TRANSPORTADOR	THE TRANSPORTER
+movie_149	movies	es	TOY STORY	
+movie_150	movies	es	TOY STORY 2	
+movie_151	movies	es	TOY STORY 3	
+movie_152	movies	es	BUSCANDO A NEMO	FINDING NEMO
+movie_153	movies	es	LOS INCREÍBLES	THE INCREDIBLES
+movie_154	movies	es	RATATOUILLE	
+movie_155	movies	es	WALL E	
+movie_156	movies	es	UP UNA AVENTURA DE ALTURA	UP
+movie_157	movies	es	COCO	
+movie_158	movies	es	INTENSAMENTE	INSIDE OUT
+movie_159	movies	es	MONSTERS INC	
+movie_160	movies	es	CARS	
+movie_161	movies	es	SHREK	
+movie_162	movies	es	SHREK 2	
+movie_163	movies	es	MADAGASCAR	
+movie_164	movies	es	KUNG FU PANDA	
+movie_165	movies	es	CÓMO ENTRENAR A TU DRAGÓN	HOW TO TRAIN YOUR DRAGON
+movie_166	movies	es	MI VILLANO FAVORITO	DESPICABLE ME
+movie_167	movies	es	LA ERA DE HIELO	ICE AGE
+movie_168	movies	es	RIO	
+movie_169	movies	es	EL REY LEÓN	THE LION KING
+movie_170	movies	es	ALADDÍN	ALADDIN
+movie_171	movies	es	LA BELLA Y LA BESTIA	BEAUTY AND THE BEAST
+movie_172	movies	es	MULÁN	MULAN
+movie_173	movies	es	TARZÁN	TARZAN
+movie_174	movies	es	FROZEN	
+movie_175	movies	es	MOANA	
+movie_176	movies	es	ENCANTO	
+movie_177	movies	es	ZOOTOPIA	
+movie_178	movies	es	LILO Y STITCH	LILO AND STITCH
+movie_179	movies	es	MI VECINO TOTORO	MY NEIGHBOR TOTORO
+movie_180	movies	es	EL VIAJE DE CHIHIRO	SPIRITED AWAY
+movie_181	movies	es	MI POBRE ANGELITO	HOME ALONE
+movie_182	movies	es	UNA NOCHE EN EL MUSEO	NIGHT AT THE MUSEUM
+movie_183	movies	es	¿QUÉ PASÓ AYER?	THE HANGOVER
+movie_184	movies	es	TONTO Y RETONTO	DUMB AND DUMBER
+movie_185	movies	es	LA MÁSCARA	THE MASK
+movie_186	movies	es	ACE VENTURA DETECTIVE DE MASCOTAS	ACE VENTURA PET DETECTIVE
+movie_187	movies	es	TODOPODEROSO	BRUCE ALMIGHTY
+movie_188	movies	es	MENTIROSO MENTIROSO	LIAR LIAR
+movie_189	movies	es	CLICK	
+movie_190	movies	es	ZOOLANDER	
+movie_191	movies	es	EL DIARIO DE BRIDGET JONES	BRIDGET JONES'S DIARY
+movie_192	movies	es	UN LUGAR LLAMADO NOTTING HILL	NOTTING HILL
+movie_193	movies	es	REALMENTE AMOR	LOVE ACTUALLY
+movie_194	movies	es	CUANDO HARRY CONOCIÓ A SALLY	WHEN HARRY MET SALLY
+movie_195	movies	es	DIARIO DE UNA PASIÓN	THE NOTEBOOK
+movie_196	movies	es	LA LA LAND	
+movie_197	movies	es	MUJERES AL BORDE DE UN ATAQUE DE NERVIOS	WOMEN ON THE VERGE OF A NERVOUS BREAKDOWN
+movie_198	movies	es	EL DISCURSO DEL REY	THE KING'S SPEECH
+movie_199	movies	es	UNA MENTE BRILLANTE	A BEAUTIFUL MIND
+movie_200	movies	es	EN BUSCA DE LA FELICIDAD	THE PURSUIT OF HAPPYNESS
+movie_201	movies	es	NÁUFRAGO	CAST AWAY
+movie_202	movies	es	EL CURIOSO CASO DE BENJAMIN BUTTON	THE CURIOUS CASE OF BENJAMIN BUTTON
+movie_203	movies	es	EL EXORCISTA	THE EXORCIST
+movie_204	movies	es	HALLOWEEN	
+movie_205	movies	es	VIERNES 13	FRIDAY THE 13TH
+movie_206	movies	es	PESADILLA EN LO PROFUNDO DE LA NOCHE	A NIGHTMARE ON ELM STREET
+movie_207	movies	es	SCREAM	
+movie_208	movies	es	EL ARO	THE RING
+movie_209	movies	es	EL CONJURO	THE CONJURING
+movie_210	movies	es	LA NOCHE DEL DEMONIO	INSIDIOUS
+movie_211	movies	es	ACTIVIDAD PARANORMAL	PARANORMAL ACTIVITY
+movie_212	movies	es	REC	
+movie_213	movies	es	EL PROYECTO BLAIR WITCH	THE BLAIR WITCH PROJECT
+movie_214	movies	es	NO RESPIRES	DON'T BREATHE
+movie_215	movies	es	HUYE	GET OUT
+movie_216	movies	es	NOSOTROS	US
+movie_217	movies	es	MIDSOMMAR	
+movie_218	movies	es	EL LEGADO DEL DIABLO	HEREDITARY
+movie_219	movies	es	UN LUGAR EN SILENCIO	A QUIET PLACE
+movie_220	movies	es	IT	
+movie_221	movies	es	CARRIE	
+movie_222	movies	es	MISERY	
+movie_223	movies	es	LOS INFILTRADOS	THE DEPARTED
+movie_224	movies	es	SICARIO	
+movie_225	movies	es	ZODIACO	ZODIAC
+movie_226	movies	es	LA SOSPECHA	PRISONERS
+movie_227	movies	es	LA ISLA SINIESTRA	SHUTTER ISLAND
+movie_228	movies	es	EL SECRETO DE SUS OJOS	THE SECRET IN THEIR EYES
+movie_229	movies	es	ENTRE NAVAJAS Y SECRETOS	KNIVES OUT
+movie_230	movies	es	PERDIDA	GONE GIRL
+movie_231	movies	es	MEMENTO	
+movie_232	movies	es	EL GRAN TRUCO	THE PRESTIGE
+movie_233	movies	es	NUEVE REINAS	NINE QUEENS
+movie_234	movies	es	RELATOS SALVAJES	WILD TALES
+movie_235	movies	es	ESPERANDO LA CARROZA	WAITING FOR THE HEARSE
+movie_236	movies	es	EL HIJO DE LA NOVIA	SON OF THE BRIDE
+movie_237	movies	es	UN CUENTO CHINO	CHINESE TAKE AWAY
+movie_238	movies	es	LA HISTORIA OFICIAL	THE OFFICIAL STORY
+movie_239	movies	es	METEGOL	UNDERDOGS;THE UNBEATABLES;FOOSBALL
+movie_240	movies	es	EL CLAN	THE CLAN
+movie_241	movies	es	EL ÁNGEL	EL ANGEL
+movie_242	movies	es	TIEMPO DE VALIENTES	ON PROBATION
+movie_243	movies	es	TESIS SOBRE UN HOMICIDIO	THESIS ON A HOMICIDE
+movie_244	movies	es	AMORES PERROS	
+movie_245	movies	es	Y TU MAMÁ TAMBIÉN	
+movie_246	movies	es	ROMA	
+movie_247	movies	es	CIUDAD DE DIOS	CITY OF GOD
+movie_248	movies	es	TODO SOBRE MI MADRE	ALL ABOUT MY MOTHER
+movie_249	movies	es	MAR ADENTRO	THE SEA INSIDE
+movie_250	movies	es	EL ORFANATO	THE ORPHANAGE
+movie_001	movies	en	THE GODFATHER	EL PADRINO
+movie_002	movies	en	THE GODFATHER PART II	EL PADRINO II
+movie_003	movies	en	CASABLANCA	
+movie_004	movies	en	PSYCHO	PSICOSIS
+movie_005	movies	en	VERTIGO	VÉRTIGO
+movie_006	movies	en	CITIZEN KANE	CIUDADANO KANE
+movie_007	movies	en	GONE WITH THE WIND	LO QUE EL VIENTO SE LLEVÓ
+movie_008	movies	en	BEN HUR	
+movie_009	movies	en	LAWRENCE OF ARABIA	LAWRENCE DE ARABIA
+movie_010	movies	en	12 ANGRY MEN	DOCE HOMBRES EN PUGNA
+movie_011	movies	en	SINGIN' IN THE RAIN	CANTANDO BAJO LA LLUVIA
+movie_012	movies	en	SOME LIKE IT HOT	UNA EVA Y DOS ADANES
+movie_013	movies	en	THE APARTMENT	EL APARTAMENTO
+movie_014	movies	en	TAXI DRIVER	
+movie_015	movies	en	JAWS	TIBURÓN
+movie_016	movies	en	ROCKY	
+movie_017	movies	en	APOCALYPSE NOW	
+movie_018	movies	en	THE SHINING	EL RESPLANDOR
+movie_019	movies	en	A CLOCKWORK ORANGE	LA NARANJA MECÁNICA
+movie_020	movies	en	CHINATOWN	
+movie_021	movies	en	RAGING BULL	TORO SALVAJE
+movie_022	movies	en	SCARFACE	
+movie_023	movies	en	THE UNTOUCHABLES	LOS INTOCABLES
+movie_024	movies	en	GOODFELLAS	BUENOS MUCHACHOS
+movie_025	movies	en	CASINO	
+movie_026	movies	en	ONCE UPON A TIME IN AMERICA	ÉRASE UNA VEZ EN AMÉRICA
+movie_027	movies	en	THE DEER HUNTER	EL FRANCOTIRADOR
+movie_028	movies	en	PLATOON	
+movie_029	movies	en	FULL METAL JACKET	NACIDO PARA MATAR
+movie_030	movies	en	RAIN MAN	
+movie_031	movies	en	BACK TO THE FUTURE	VOLVER AL FUTURO
+movie_032	movies	en	BACK TO THE FUTURE PART II	VOLVER AL FUTURO II
+movie_033	movies	en	GHOSTBUSTERS	LOS CAZAFANTASMAS
+movie_034	movies	en	GREMLINS	
+movie_035	movies	en	E.T. THE EXTRA TERRESTRIAL	E.T. EL EXTRATERRESTRE
+movie_036	movies	en	THE GOONIES	LOS GOONIES
+movie_037	movies	en	TOP GUN	
+movie_038	movies	en	CROCODILE DUNDEE	COCODRILO DUNDEE
+movie_039	movies	en	DIE HARD	DURO DE MATAR
+movie_040	movies	en	LETHAL WEAPON	ARMA MORTAL
+movie_041	movies	en	ROBOCOP	
+movie_042	movies	en	THE TERMINATOR	TERMINATOR
+movie_043	movies	en	TERMINATOR 2 JUDGMENT DAY	TERMINATOR 2 EL JUICIO FINAL
+movie_044	movies	en	ALIEN	ALIEN EL OCTAVO PASAJERO
+movie_045	movies	en	ALIENS	ALIENS EL REGRESO
+movie_046	movies	en	PREDATOR	DEPREDADOR
+movie_047	movies	en	THE SILENCE OF THE LAMBS	EL SILENCIO DE LOS INOCENTES
+movie_048	movies	en	SEVEN	SEVEN LOS SIETE PECADOS CAPITALES
+movie_049	movies	en	PULP FICTION	TIEMPOS VIOLENTOS
+movie_050	movies	en	RESERVOIR DOGS	PERROS DE LA CALLE
+movie_051	movies	en	FORREST GUMP	
+movie_052	movies	en	BRAVEHEART	CORAZÓN VALIENTE
+movie_053	movies	en	GLADIATOR	GLADIADOR
+movie_054	movies	en	SAVING PRIVATE RYAN	RESCATANDO AL SOLDADO RYAN
+movie_055	movies	en	SCHINDLER'S LIST	LA LISTA DE SCHINDLER
+movie_056	movies	en	THE TRUMAN SHOW	EL SHOW DE TRUMAN
+movie_057	movies	en	THE GREEN MILE	MILAGROS INESPERADOS
+movie_058	movies	en	THE SIXTH SENSE	SEXTO SENTIDO
+movie_059	movies	en	AMERICAN BEAUTY	BELLEZA AMERICANA
+movie_060	movies	en	FIGHT CLUB	EL CLUB DE LA PELEA
+movie_061	movies	en	THE BIG LEBOWSKI	EL GRAN LEBOWSKI
+movie_062	movies	en	FARGO	
+movie_063	movies	en	HEAT	FUEGO CONTRA FUEGO
+movie_064	movies	en	THE USUAL SUSPECTS	LOS SOSPECHOSOS DE SIEMPRE
+movie_065	movies	en	THE ROCK	LA ROCA
+movie_066	movies	en	CON AIR	
+movie_067	movies	en	SPEED	MÁXIMA VELOCIDAD
+movie_068	movies	en	THE FUGITIVE	EL FUGITIVO
+movie_069	movies	en	MISSION IMPOSSIBLE	MISIÓN IMPOSIBLE
+movie_070	movies	en	INDEPENDENCE DAY	DÍA DE LA INDEPENDENCIA
+movie_071	movies	en	ARMAGEDDON	
+movie_072	movies	en	DEEP IMPACT	IMPACTO PROFUNDO
+movie_073	movies	en	MEN IN BLACK	HOMBRES DE NEGRO
+movie_074	movies	en	JURASSIC PARK	
+movie_075	movies	en	TITANIC	
+movie_076	movies	en	TRUE LIES	MENTIRAS VERDADERAS
+movie_077	movies	en	THE BODYGUARD	EL GUARDAESPALDAS
+movie_078	movies	en	PRETTY WOMAN	MUJER BONITA
+movie_079	movies	en	GHOST	GHOST LA SOMBRA DEL AMOR
+movie_080	movies	en	THE MATRIX	MATRIX
+movie_081	movies	en	THE MATRIX RELOADED	MATRIX RECARGADO
+movie_082	movies	en	STAR WARS	
+movie_083	movies	en	THE EMPIRE STRIKES BACK	EL IMPERIO CONTRAATACA
+movie_084	movies	en	RETURN OF THE JEDI	EL RETORNO DEL JEDI
+movie_085	movies	en	THE PHANTOM MENACE	LA AMENAZA FANTASMA
+movie_086	movies	en	ATTACK OF THE CLONES	EL ATAQUE DE LOS CLONES
+movie_087	movies	en	REVENGE OF THE SITH	LA VENGANZA DE LOS SITH
+movie_088	movies	en	ROGUE ONE	
+movie_089	movies	en	THE FORCE AWAKENS	EL DESPERTAR DE LA FUERZA
+movie_090	movies	en	BLADE RUNNER	
+movie_091	movies	en	BLADE RUNNER 2049	
+movie_092	movies	en	2001 A SPACE ODYSSEY	2001 ODISEA DEL ESPACIO
+movie_093	movies	en	DUNE	DUNA
+movie_094	movies	en	DUNE PART TWO	DUNA PARTE DOS
+movie_095	movies	en	INTERSTELLAR	INTERESTELAR
+movie_096	movies	en	INCEPTION	EL ORIGEN
+movie_097	movies	en	GRAVITY	GRAVEDAD
+movie_098	movies	en	THE MARTIAN	MISIÓN RESCATE
+movie_099	movies	en	CONTACT	CONTACTO
+movie_100	movies	en	MINORITY REPORT	
+movie_101	movies	en	I ROBOT	YO ROBOT
+movie_102	movies	en	EX MACHINA	
+movie_103	movies	en	THE FIFTH ELEMENT	EL QUINTO ELEMENTO
+movie_104	movies	en	TWELVE MONKEYS	DOCE MONOS
+movie_105	movies	en	PLANET OF THE APES	EL PLANETA DE LOS SIMIOS
+movie_106	movies	en	AVATAR	
+movie_107	movies	en	AVATAR THE WAY OF WATER	AVATAR EL CAMINO DEL AGUA
+movie_108	movies	en	THE LORD OF THE RINGS THE FELLOWSHIP OF THE RING	EL SEÑOR DE LOS ANILLOS LA COMUNIDAD DEL ANILLO
+movie_109	movies	en	THE LORD OF THE RINGS THE TWO TOWERS	EL SEÑOR DE LOS ANILLOS LAS DOS TORRES
+movie_110	movies	en	THE LORD OF THE RINGS THE RETURN OF THE KING	EL SEÑOR DE LOS ANILLOS EL RETORNO DEL REY
+movie_111	movies	en	THE HOBBIT AN UNEXPECTED JOURNEY	EL HOBBIT UN VIAJE INESPERADO
+movie_112	movies	en	HARRY POTTER AND THE GOBLET OF FIRE	HARRY POTTER Y EL CÁLIZ DE FUEGO
+movie_113	movies	en	HARRY POTTER AND THE PHILOSOPHER'S STONE	HARRY POTTER Y LA PIEDRA FILOSOFAL;HARRY POTTER AND THE SORCERER'S STONE
+movie_114	movies	en	HARRY POTTER AND THE CHAMBER OF SECRETS	HARRY POTTER Y LA CÁMARA SECRETA
+movie_115	movies	en	HARRY POTTER AND THE PRISONER OF AZKABAN	HARRY POTTER Y EL PRISIONERO DE AZKABAN
+movie_116	movies	en	THE CHRONICLES OF NARNIA	LAS CRÓNICAS DE NARNIA
+movie_117	movies	en	PIRATES OF THE CARIBBEAN THE CURSE OF THE BLACK PEARL	PIRATAS DEL CARIBE LA MALDICIÓN DEL PERLA NEGRA
+movie_118	movies	en	PAN'S LABYRINTH	EL LABERINTO DEL FAUNO
+movie_119	movies	en	BATMAN	
+movie_120	movies	en	BATMAN RETURNS	BATMAN REGRESA
+movie_121	movies	en	BATMAN BEGINS	BATMAN INICIA
+movie_122	movies	en	THE DARK KNIGHT	BATMAN EL CABALLERO DE LA NOCHE
+movie_123	movies	en	THE BATMAN	
+movie_124	movies	en	SUPERMAN	
+movie_125	movies	en	SPIDER MAN	
+movie_126	movies	en	SPIDER MAN 2	
+movie_127	movies	en	IRON MAN	
+movie_128	movies	en	THE AVENGERS	LOS VENGADORES
+movie_129	movies	en	AVENGERS INFINITY WAR	
+movie_130	movies	en	AVENGERS ENDGAME	
+movie_131	movies	en	CAPTAIN AMERICA THE FIRST AVENGER	CAPITÁN AMÉRICA EL PRIMER VENGADOR
+movie_132	movies	en	GUARDIANS OF THE GALAXY	GUARDIANES DE LA GALAXIA
+movie_133	movies	en	BLACK PANTHER	PANTERA NEGRA
+movie_134	movies	en	DEADPOOL	
+movie_135	movies	en	LOGAN	
+movie_136	movies	en	X MEN	
+movie_137	movies	en	WATCHMEN	
+movie_138	movies	en	JOKER	
+movie_139	movies	en	JOHN WICK	SIN CONTROL JOHN WICK
+movie_140	movies	en	KILL BILL	
+movie_141	movies	en	MAD MAX	
+movie_142	movies	en	MAD MAX FURY ROAD	MAD MAX FURIA EN EL CAMINO
+movie_143	movies	en	RAMBO	
+movie_144	movies	en	COMMANDO	COMANDO
+movie_145	movies	en	ROCKY IV	
+movie_146	movies	en	CREED	CREED CORAZÓN DE CAMPEÓN
+movie_147	movies	en	TAKEN	BÚSQUEDA IMPLACABLE
+movie_148	movies	en	THE TRANSPORTER	EL TRANSPORTADOR
+movie_149	movies	en	TOY STORY	
+movie_150	movies	en	TOY STORY 2	
+movie_151	movies	en	TOY STORY 3	
+movie_152	movies	en	FINDING NEMO	BUSCANDO A NEMO
+movie_153	movies	en	THE INCREDIBLES	LOS INCREÍBLES
+movie_154	movies	en	RATATOUILLE	
+movie_155	movies	en	WALL E	
+movie_156	movies	en	UP	UP UNA AVENTURA DE ALTURA
+movie_157	movies	en	COCO	
+movie_158	movies	en	INSIDE OUT	INTENSAMENTE
+movie_159	movies	en	MONSTERS INC	
+movie_160	movies	en	CARS	
+movie_161	movies	en	SHREK	
+movie_162	movies	en	SHREK 2	
+movie_163	movies	en	MADAGASCAR	
+movie_164	movies	en	KUNG FU PANDA	
+movie_165	movies	en	HOW TO TRAIN YOUR DRAGON	CÓMO ENTRENAR A TU DRAGÓN
+movie_166	movies	en	DESPICABLE ME	MI VILLANO FAVORITO
+movie_167	movies	en	ICE AGE	LA ERA DE HIELO
+movie_168	movies	en	RIO	
+movie_169	movies	en	THE LION KING	EL REY LEÓN
+movie_170	movies	en	ALADDIN	ALADDÍN
+movie_171	movies	en	BEAUTY AND THE BEAST	LA BELLA Y LA BESTIA
+movie_172	movies	en	MULAN	MULÁN
+movie_173	movies	en	TARZAN	TARZÁN
+movie_174	movies	en	FROZEN	
+movie_175	movies	en	MOANA	
+movie_176	movies	en	ENCANTO	
+movie_177	movies	en	ZOOTOPIA	
+movie_178	movies	en	LILO AND STITCH	LILO Y STITCH
+movie_179	movies	en	MY NEIGHBOR TOTORO	MI VECINO TOTORO
+movie_180	movies	en	SPIRITED AWAY	EL VIAJE DE CHIHIRO
+movie_181	movies	en	HOME ALONE	MI POBRE ANGELITO
+movie_182	movies	en	NIGHT AT THE MUSEUM	UNA NOCHE EN EL MUSEO
+movie_183	movies	en	THE HANGOVER	¿QUÉ PASÓ AYER?
+movie_184	movies	en	DUMB AND DUMBER	TONTO Y RETONTO
+movie_185	movies	en	THE MASK	LA MÁSCARA
+movie_186	movies	en	ACE VENTURA PET DETECTIVE	ACE VENTURA DETECTIVE DE MASCOTAS
+movie_187	movies	en	BRUCE ALMIGHTY	TODOPODEROSO
+movie_188	movies	en	LIAR LIAR	MENTIROSO MENTIROSO
+movie_189	movies	en	CLICK	
+movie_190	movies	en	ZOOLANDER	
+movie_191	movies	en	BRIDGET JONES'S DIARY	EL DIARIO DE BRIDGET JONES
+movie_192	movies	en	NOTTING HILL	UN LUGAR LLAMADO NOTTING HILL
+movie_193	movies	en	LOVE ACTUALLY	REALMENTE AMOR
+movie_194	movies	en	WHEN HARRY MET SALLY	CUANDO HARRY CONOCIÓ A SALLY
+movie_195	movies	en	THE NOTEBOOK	DIARIO DE UNA PASIÓN
+movie_196	movies	en	LA LA LAND	
+movie_197	movies	en	WOMEN ON THE VERGE OF A NERVOUS BREAKDOWN	MUJERES AL BORDE DE UN ATAQUE DE NERVIOS
+movie_198	movies	en	THE KING'S SPEECH	EL DISCURSO DEL REY
+movie_199	movies	en	A BEAUTIFUL MIND	UNA MENTE BRILLANTE
+movie_200	movies	en	THE PURSUIT OF HAPPYNESS	EN BUSCA DE LA FELICIDAD
+movie_201	movies	en	CAST AWAY	NÁUFRAGO
+movie_202	movies	en	THE CURIOUS CASE OF BENJAMIN BUTTON	EL CURIOSO CASO DE BENJAMIN BUTTON
+movie_203	movies	en	THE EXORCIST	EL EXORCISTA
+movie_204	movies	en	HALLOWEEN	
+movie_205	movies	en	FRIDAY THE 13TH	VIERNES 13
+movie_206	movies	en	A NIGHTMARE ON ELM STREET	PESADILLA EN LO PROFUNDO DE LA NOCHE
+movie_207	movies	en	SCREAM	
+movie_208	movies	en	THE RING	EL ARO
+movie_209	movies	en	THE CONJURING	EL CONJURO
+movie_210	movies	en	INSIDIOUS	LA NOCHE DEL DEMONIO
+movie_211	movies	en	PARANORMAL ACTIVITY	ACTIVIDAD PARANORMAL
+movie_212	movies	en	REC	
+movie_213	movies	en	THE BLAIR WITCH PROJECT	EL PROYECTO BLAIR WITCH
+movie_214	movies	en	DON'T BREATHE	NO RESPIRES
+movie_215	movies	en	GET OUT	HUYE
+movie_216	movies	en	US	NOSOTROS
+movie_217	movies	en	MIDSOMMAR	
+movie_218	movies	en	HEREDITARY	EL LEGADO DEL DIABLO
+movie_219	movies	en	A QUIET PLACE	UN LUGAR EN SILENCIO
+movie_220	movies	en	IT	
+movie_221	movies	en	CARRIE	
+movie_222	movies	en	MISERY	
+movie_223	movies	en	THE DEPARTED	LOS INFILTRADOS
+movie_224	movies	en	SICARIO	
+movie_225	movies	en	ZODIAC	ZODIACO
+movie_226	movies	en	PRISONERS	LA SOSPECHA
+movie_227	movies	en	SHUTTER ISLAND	LA ISLA SINIESTRA
+movie_228	movies	en	THE SECRET IN THEIR EYES	EL SECRETO DE SUS OJOS
+movie_229	movies	en	KNIVES OUT	ENTRE NAVAJAS Y SECRETOS
+movie_230	movies	en	GONE GIRL	PERDIDA
+movie_231	movies	en	MEMENTO	
+movie_232	movies	en	THE PRESTIGE	EL GRAN TRUCO
+movie_233	movies	en	NINE QUEENS	NUEVE REINAS
+movie_234	movies	en	WILD TALES	RELATOS SALVAJES
+movie_235	movies	en	WAITING FOR THE HEARSE	ESPERANDO LA CARROZA
+movie_236	movies	en	SON OF THE BRIDE	EL HIJO DE LA NOVIA
+movie_237	movies	en	CHINESE TAKE AWAY	UN CUENTO CHINO
+movie_238	movies	en	THE OFFICIAL STORY	LA HISTORIA OFICIAL
+movie_239	movies	en	UNDERDOGS	METEGOL;THE UNBEATABLES;FOOSBALL
+movie_240	movies	en	THE CLAN	EL CLAN
+movie_241	movies	en	EL ANGEL	EL ÁNGEL
+movie_242	movies	en	ON PROBATION	TIEMPO DE VALIENTES
+movie_243	movies	en	THESIS ON A HOMICIDE	TESIS SOBRE UN HOMICIDIO
+movie_244	movies	en	AMORES PERROS	
+movie_245	movies	en	Y TU MAMÁ TAMBIÉN	
+movie_246	movies	en	ROMA	
+movie_247	movies	en	CITY OF GOD	CIUDAD DE DIOS
+movie_248	movies	en	ALL ABOUT MY MOTHER	TODO SOBRE MI MADRE
+movie_249	movies	en	THE SEA INSIDE	MAR ADENTRO
+movie_250	movies	en	THE ORPHANAGE	EL ORFANATO

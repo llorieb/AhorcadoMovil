@@ -10,6 +10,7 @@ import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -36,7 +37,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.os.LocaleListCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.core.widget.NestedScrollView;
+import androidx.core.widget.TextViewCompat;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.google.android.material.button.MaterialButton;
@@ -49,6 +50,7 @@ import com.llorieb.ahorcado.ui.FlowLayout;
 
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.WeakHashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
@@ -75,6 +77,19 @@ public class MainActivity extends AppCompatActivity {
     // Shorter viewports use a compact presentation automatically.
     private static final int COMPACT_VIEWPORT_DP = 590;
     private static final int TABLET_VIEWPORT_DP = 560;
+
+    /**
+     * Word density affects only the answer cells. It never changes the size or
+     * position of the top cards, keyboard or action bar.
+     */
+    private enum WordDensity {
+        NORMAL,
+        COMPACT,
+        DENSE,
+        ULTRA,
+        MINI,
+        MICRO
+    }
 
     private static final String[] LETTERS_ES = {
             "A", "B", "C", "D", "E", "F", "G",
@@ -108,6 +123,9 @@ public class MainActivity extends AppCompatActivity {
     private final WordRepository wordRepository = new WordRepository();
     private final Random random = new Random();
     private final Map<Character, MaterialButton> keyboardButtons = new HashMap<>();
+    // Store baseline dimensions so resizing never compounds on repeat passes.
+    private final Map<TextView, Float> overlayBaseTextPx = new WeakHashMap<>();
+    private final Map<View, Integer> overlayBaseHeightsPx = new WeakHashMap<>();
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     private SharedPreferences preferences;
@@ -120,20 +138,30 @@ public class MainActivity extends AppCompatActivity {
     private boolean corpusLoaded;
     private boolean lifecyclePaused;
     private boolean guessOverlayVisible;
+    private boolean guessTabletDialogMode;
     private boolean guessPausedTimer;
     private boolean overlayPaused;
+    private boolean wordRevealed;
     private boolean compactHeightMode;
     private boolean tabletMode;
+    // Sólo tablets verticales con altura suficiente: no afecta teléfonos,
+    // tablets horizontales ni ventanas divididas compactas.
+    private boolean spaciousTabletPortraitMode;
+    // RC7.7: larger type and answer cells only on sufficiently tall portrait tablets.
+    private boolean tabletPortraitTypographyMode;
 
     private CountDownTimer countDownTimer;
 
     private TextView titleView;
+    private TextView timeLabel;
+    private TextView categoryLabel;
     private TextView categoryValue;
     private TextView timeValue;
     private TextView readyMessage;
     private ImageView characterImage;
     private ImageView clockImage;
     private FlowLayout wordContainer;
+    private View wordViewport;
     private GridLayout keyboardGrid;
     private MaterialButton startButton;
     private MaterialButton stopButton;
@@ -148,11 +176,13 @@ public class MainActivity extends AppCompatActivity {
     private View characterPanel;
     private View clockContent;
     private View wordContent;
-    private NestedScrollView gameScroll;
+    private View gameScroll;
     private View screenContent;
     private LinearLayout topBar;
     private LinearLayout contentColumn;
     private LinearLayout actionBar;
+    private View topFlexibleSpace;
+    private View bottomFlexibleSpace;
 
     private View guessOverlay;
     private MaterialCardView guessOverlayCard;
@@ -216,17 +246,28 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        // El tamaño final de la zona central cambia al redimensionar las
+        // tarjetas. Recalcular sólo las celdas después del layout definitivo.
+        wordViewport.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, orr, ob) -> {
+            if ((r - l != orr - ol || b - t != ob - ot) && currentWord != null) {
+                wordContainer.post(() -> renderWord(wordRevealed));
+            }
+        });
+
         setupBackNavigation();
     }
 
     private void bindViews() {
         titleView = findViewById(R.id.titleView);
+        timeLabel = findViewById(R.id.timeLabel);
+        categoryLabel = findViewById(R.id.categoryLabel);
         categoryValue = findViewById(R.id.categoryValue);
         timeValue = findViewById(R.id.timeValue);
         readyMessage = findViewById(R.id.readyMessage);
         characterImage = findViewById(R.id.characterImage);
         clockImage = findViewById(R.id.clockImage);
         wordContainer = findViewById(R.id.wordContainer);
+        wordViewport = findViewById(R.id.wordViewport);
         keyboardGrid = findViewById(R.id.keyboardGrid);
         startButton = findViewById(R.id.startButton);
         stopButton = findViewById(R.id.stopButton);
@@ -245,6 +286,8 @@ public class MainActivity extends AppCompatActivity {
         topBar = findViewById(R.id.topBar);
         contentColumn = findViewById(R.id.contentColumn);
         actionBar = findViewById(R.id.actionBar);
+        topFlexibleSpace = findViewById(R.id.topFlexibleSpace);
+        bottomFlexibleSpace = findViewById(R.id.bottomFlexibleSpace);
 
         guessOverlay = findViewById(R.id.guessOverlay);
         guessOverlayCard = findViewById(R.id.guessOverlayCard);
@@ -282,22 +325,20 @@ public class MainActivity extends AppCompatActivity {
         keyboardGrid.removeAllViews();
         keyboardButtons.clear();
 
-        int margin = compactHeightMode ? dp(1) : (tabletMode ? dp(3) : dp(2));
-        int buttonHeight = compactHeightMode
-                ? (tabletMode ? dp(38) : dp(36))
-                : getResources().getDimensionPixelSize(R.dimen.keyboard_key_height);
+        int margin = getKeyboardMargin();
+        int buttonHeight = getKeyboardKeyHeight();
 
         String[] letters = getKeyboardLetters();
+        int visualColumns = getKeyboardVisualColumns();
+        keyboardGrid.setColumnCount(visualColumns * 2);
+
         for (int i = 0; i < letters.length; i++) {
             String value = letters[i];
             char letter = value.charAt(0);
 
             MaterialButton button = new MaterialButton(this);
             button.setText(value);
-            button.setTextSize(
-                    compactHeightMode
-                            ? (tabletMode ? 14.5f : 13.5f)
-                            : (tabletMode ? 17f : 15f));
+            button.setTextSize(getKeyboardTextSize());
             button.setAllCaps(false);
             button.setMinWidth(0);
             button.setMinimumWidth(0);
@@ -311,31 +352,43 @@ public class MainActivity extends AppCompatActivity {
             styleKeyDefault(button);
             button.setOnClickListener(v -> onLetterPressed(letter, button));
 
-            int row;
-            int column;
-            if (i < 8) {
-                row = 0;
-                column = i;
-            } else if (i < 16) {
-                row = 1;
-                column = i - 8;
-            } else if (i < 24) {
-                row = 2;
-                column = i - 16;
-            } else {
-                row = 3;
-                column = (i - 24) + 2;
-            }
-
-            GridLayout.LayoutParams params = new GridLayout.LayoutParams(
-                    GridLayout.spec(row),
-                    GridLayout.spec(column, 1f));
-            params.width = 0;
-            params.height = buttonHeight;
-            params.setMargins(margin, margin, margin, margin);
+            GridLayout.LayoutParams params = createKeyboardLayoutParams(
+                    i, letters.length, visualColumns, buttonHeight, margin);
             keyboardGrid.addView(button, params);
             keyboardButtons.put(letter, button);
         }
+    }
+
+    private int getKeyboardVisualColumns() {
+        // Igual que Desktop: nueve posiciones visuales por fila. Así ES (27)
+        // ocupa exactamente tres filas y EN (26) centra la última fila.
+        return 9;
+    }
+
+    private GridLayout.LayoutParams createKeyboardLayoutParams(
+            int index,
+            int totalKeys,
+            int visualColumns,
+            int buttonHeight,
+            int margin) {
+        int row = index / visualColumns;
+        int indexInRow = index % visualColumns;
+        int firstIndexInRow = row * visualColumns;
+        int keysInRow = Math.min(visualColumns, totalKeys - firstIndexInRow);
+
+        // The GridLayout uses two logical columns for each visible key. This
+        // lets an incomplete final row be centered by half a key when needed
+        // (e.g. 26 English letters in a 9-column compact keyboard).
+        int logicalOffset = visualColumns - keysInRow;
+        int logicalColumn = logicalOffset + (indexInRow * 2);
+
+        GridLayout.LayoutParams params = new GridLayout.LayoutParams(
+                GridLayout.spec(row),
+                GridLayout.spec(logicalColumn, 2, 1f));
+        params.width = 0;
+        params.height = buttonHeight;
+        params.setMargins(margin, margin, margin, margin);
+        return params;
     }
 
     private void setupActions() {
@@ -373,10 +426,14 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setInitialState() {
+        wordRevealed = false;
         characterImage.setImageResource(HANGMAN_IMAGES[0]);
         clockImage.setImageResource(CLOCK_IMAGES[0]);
         timeValue.setText(String.valueOf(selectedTime));
+        categoryLabel.setText(R.string.category_card_title);
+        readyMessage.setText(R.string.ready_message);
         readyMessage.setVisibility(View.VISIBLE);
+        wordViewport.setVisibility(View.GONE);
         clearWordDisplay();
         setKeyboardEnabled(false);
         restoreCharacterPanel();
@@ -400,6 +457,8 @@ public class MainActivity extends AppCompatActivity {
         }
 
         lastWordId = currentWord.getId();
+        wordRevealed = false;
+        wordViewport.scrollTo(0, 0);
         engine.start(currentWord.getText(), currentWord.getAliases());
         gameDuration = selectedTime;
         remainingSeconds = gameDuration;
@@ -409,7 +468,9 @@ public class MainActivity extends AppCompatActivity {
         hideResultOverlayImmediate();
         restoreCharacterPanel();
         resetKeyboard();
+        categoryLabel.setText(R.string.category_card_title);
         readyMessage.setVisibility(View.GONE);
+        wordViewport.setVisibility(View.VISIBLE);
         characterImage.setImageResource(HANGMAN_IMAGES[0]);
         clockImage.setImageResource(CLOCK_IMAGES[0]);
         timeValue.setText(String.valueOf(remainingSeconds));
@@ -428,8 +489,8 @@ public class MainActivity extends AppCompatActivity {
         hideGuessOverlay(false);
         updateGameControls(false);
         setKeyboardEnabled(false);
-        readyMessage.setText(R.string.game_stopped);
-        readyMessage.setVisibility(View.VISIBLE);
+        categoryLabel.setText(R.string.game_stopped);
+        readyMessage.setVisibility(View.GONE);
         requestAdaptiveVerticalLayout();
     }
 
@@ -471,10 +532,12 @@ public class MainActivity extends AppCompatActivity {
         cancelTimer();
         guessPausedTimer = true;
         guessOverlayVisible = true;
+        guessTabletDialogMode = isTabletPortraitOverlayMode();
 
         guessOverlayInput.setText("");
         guessOverlayInput.setError(null);
 
+        applyTabletOverlaySizing();
         guessOverlay.setVisibility(View.VISIBLE);
         guessOverlay.bringToFront();
         guessOverlay.setAlpha(0f);
@@ -567,6 +630,7 @@ public class MainActivity extends AppCompatActivity {
         hideGuessOverlay(false);
         restoreCharacterPanel();
         engine.revealAll();
+        wordRevealed = true;
         renderWord(true);
         updateHangman();
         updateGameControls(false);
@@ -610,8 +674,10 @@ public class MainActivity extends AppCompatActivity {
         resultCardContent.setBackgroundResource(backgroundResource);
         resultImage.setImageResource(iconResource);
         ViewGroup.LayoutParams imageParams = resultImage.getLayoutParams();
-        imageParams.width = dp(iconSize);
-        imageParams.height = dp(iconSize);
+        int resultIconSize = isTabletPortraitOverlayMode()
+                ? Math.round(iconSize * 1.12f) : iconSize;
+        imageParams.width = dp(resultIconSize);
+        imageParams.height = dp(resultIconSize);
         resultImage.setLayoutParams(imageParams);
 
         resultTitle.setText(titleResource);
@@ -619,6 +685,7 @@ public class MainActivity extends AppCompatActivity {
         resultWord.setText(engine.getSecretWord());
         resultWord.setTextColor(wordColor);
 
+        applyTabletOverlaySizing();
         resultOverlay.setVisibility(View.VISIBLE);
         resultOverlay.bringToFront();
         resultOverlay.setAlpha(0f);
@@ -717,114 +784,433 @@ public class MainActivity extends AppCompatActivity {
 
         String secret = engine.getSecretWord();
         char[] visible = revealAll ? secret.toCharArray() : engine.getVisibleCharacters();
+        WordDensity density = chooseWordDensity(secret);
 
+        wordContainer.setItemSpacing(
+                dp(getWordHorizontalGap(density)),
+                dp(getWordVerticalGap(density)));
+
+        // RC7.4: una palabra es una unidad indivisible. Sólo los espacios
+        // entre palabras pueden provocar un salto de renglón. El grupo se
+        // adapta al ancho antes de agregarlo al FlowLayout.
+        int availableWidth = getWordAvailableWidth();
         int wordStart = 0;
         for (int i = 0; i <= secret.length(); i++) {
             boolean end = i == secret.length();
             boolean space = !end && secret.charAt(i) == ' ';
             if (end || space) {
                 if (i > wordStart) {
-                    wordContainer.addView(createWordGroup(secret, visible, wordStart, i));
+                    wordContainer.addView(createWordGroup(
+                            secret, visible, wordStart, i, density, availableWidth));
                 }
                 wordStart = i + 1;
             }
         }
     }
 
-    private View createWordGroup(String secret, char[] visible, int start, int end) {
-        int length = end - start;
-        int cellWidth;
-        int cellHeight;
-        int textSize;
-        int spacing;
-
-        if (compactHeightMode) {
-            if (tabletMode) {
-                if (length > 13) {
-                    cellWidth = 23;
-                    cellHeight = 32;
-                    textSize = 15;
-                    spacing = 1;
-                } else if (length > 11) {
-                    cellWidth = 25;
-                    cellHeight = 34;
-                    textSize = 16;
-                    spacing = 1;
-                } else if (length > 9) {
-                    cellWidth = 28;
-                    cellHeight = 36;
-                    textSize = 17;
-                    spacing = 1;
-                } else {
-                    cellWidth = 31;
-                    cellHeight = 36;
-                    textSize = 18;
-                    spacing = 1;
-                }
-            } else if (length > 13) {
-                cellWidth = 20;
-                cellHeight = 30;
-                textSize = 14;
-                spacing = 1;
-            } else if (length > 11) {
-                cellWidth = 22;
-                cellHeight = 32;
-                textSize = 15;
-                spacing = 1;
-            } else if (length > 9) {
-                cellWidth = 25;
-                cellHeight = 34;
-                textSize = 16;
-                spacing = 1;
-            } else {
-                cellWidth = 28;
-                cellHeight = 34;
-                textSize = 17;
-                spacing = 1;
-            }
-        } else if (tabletMode) {
-            if (length > 13) {
-                cellWidth = 27;
-                cellHeight = 42;
-                textSize = 18;
-                spacing = 2;
-            } else if (length > 11) {
-                cellWidth = 30;
-                cellHeight = 44;
-                textSize = 19;
-                spacing = 2;
-            } else if (length > 9) {
-                cellWidth = 34;
-                cellHeight = 46;
-                textSize = 20;
-                spacing = 2;
-            } else {
-                cellWidth = 38;
-                cellHeight = 48;
-                textSize = 21;
-                spacing = 3;
-            }
-        } else if (length > 13) {
-            cellWidth = 22;
-            cellHeight = 36;
-            textSize = 16;
-            spacing = 1;
-        } else if (length > 11) {
-            cellWidth = 25;
-            cellHeight = 38;
-            textSize = 17;
-            spacing = 1;
-        } else if (length > 9) {
-            cellWidth = 28;
-            cellHeight = 40;
-            textSize = 18;
-            spacing = 2;
-        } else {
-            cellWidth = 32;
-            cellHeight = 40;
-            textSize = 19;
-            spacing = 2;
+    private int getWordAvailableWidth() {
+        int width = wordViewport.getWidth() - wordViewport.getPaddingLeft()
+                - wordViewport.getPaddingRight()
+                - wordContainer.getPaddingLeft() - wordContainer.getPaddingRight();
+        if (width <= 0) {
+            width = contentColumn.getWidth() - wordContent.getPaddingLeft()
+                    - wordContent.getPaddingRight();
         }
+        return Math.max(dp(80), width);
+    }
+
+    /**
+     * Elegir la mayor legibilidad que entra en el viewport; la zona central
+     * mantiene su altura independientemente de la palabra. En el caso extremo
+     * donde ni MICRO entra verticalmente, sólo scrollea el contenido central.
+     */
+    private WordDensity chooseWordDensity(String phrase) {
+        int availableWidth = getWordAvailableWidth();
+        int availableHeight = wordViewport.getHeight()
+                - wordViewport.getPaddingTop() - wordViewport.getPaddingBottom()
+                - wordContainer.getPaddingTop() - wordContainer.getPaddingBottom();
+        if (availableHeight <= 0) {
+            availableHeight = dp(compactHeightMode && !tabletMode ? 92 : 112);
+        }
+        // Escala progresiva por caracteres (sin contar espacios). Para tablet
+        // se permite un escalón mayor, sujeto igualmente al ancho y alto real.
+        int characters = 0;
+        for (int i = 0; i < phrase.length(); i++) {
+            if (!Character.isWhitespace(phrase.charAt(i))) {
+                characters++;
+            }
+        }
+        int firstDensity = characters <= 10 ? 0
+                : characters <= 15 ? 1
+                : characters <= 20 ? 2 : 3;
+        if (tabletMode) {
+            // RC7.6: en tablets verticales evaluar SIEMPRE primero NORMAL,
+            // incluso para títulos largos. La altura y el ancho disponibles
+            // deciden si entra; si no, se pasa a la siguiente escala.
+            // Teléfonos y tablets horizontales conservan la selección RC7.4.
+            if (gameScroll.getHeight() > gameScroll.getWidth()) {
+                firstDensity = 0;
+            } else {
+                firstDensity = Math.max(0, firstDensity - 1);
+            }
+        }
+
+        WordDensity[] densities = WordDensity.values();
+        for (int i = firstDensity; i < densities.length; i++) {
+            WordDensity density = densities[i];
+            int lines = estimateWordLines(phrase, density, availableWidth);
+            // MAX_VALUE significa que una palabra no entra completa en esa
+            // escala: probar la siguiente en vez de partir la palabra.
+            if (lines != Integer.MAX_VALUE) {
+                int neededHeight = (tabletMode
+                        && gameScroll.getHeight() > gameScroll.getWidth())
+                        ? estimatePortraitWordHeight(phrase, density, availableWidth)
+                        : estimateWordHeight(lines, density);
+                if (neededHeight <= availableHeight) {
+                    return density;
+                }
+            }
+        }
+        // Caso extremo: ni MICRO alcanza. Se conserva cada palabra entera;
+        // createWordGroup ajusta puntualmente el tamaño de sus casilleros,
+        // y sólo las filas (nunca las palabras) podrán desplazarse en vertical.
+        return WordDensity.MICRO;
+    }
+
+    private int estimateWordLines(String phrase, WordDensity density, int availableWidth) {
+        int lineWidth = 0;
+        int lines = 1;
+        int gap = dp(getWordHorizontalGap(density));
+
+        for (String word : phrase.split(" ")) {
+            if (word.isEmpty()) {
+                continue;
+            }
+            WordCellMetrics metrics = getWordCellMetrics(word.length(), density);
+            if (tabletPortraitTypographyMode) {
+                metrics = fitWholeWord(word, metrics, availableWidth);
+            }
+            int groupWidth = estimateWordGroupWidth(word, metrics);
+            if (groupWidth > availableWidth) {
+                return Integer.MAX_VALUE;
+            }
+            if (lineWidth == 0) {
+                lineWidth = groupWidth;
+            } else if (lineWidth + gap + groupWidth <= availableWidth) {
+                lineWidth += gap + groupWidth;
+            } else {
+                lines++;
+                lineWidth = groupWidth;
+            }
+        }
+        return lines;
+    }
+
+    private static final int PUNCTUATION_CELL_WIDTH_DP = 14;
+
+    private int estimateWordGroupWidth(String word, WordDensity density) {
+        return estimateWordGroupWidth(word, getWordCellMetrics(word.length(), density));
+    }
+
+    private int estimateWordGroupWidth(String word, WordCellMetrics metrics) {
+        int width = 0;
+        for (int i = 0; i < word.length(); i++) {
+            char c = word.charAt(i);
+            width += Character.isLetterOrDigit(c)
+                    ? dp(metrics.widthDp) : dp(PUNCTUATION_CELL_WIDTH_DP);
+            // Redondear cada margen por separado, igual que en LayoutParams.
+            width += 2 * dp(metrics.spacingDp);
+        }
+        return width;
+    }
+
+    /**
+     * Último recurso para una palabra excepcionalmente larga. No crea nunca
+     * segmentos de la misma palabra: reduce su tamaño hasta que entre entera.
+     */
+    private WordCellMetrics fitWholeWord(String word, WordCellMetrics initial,
+            int availableWidth) {
+        if (estimateWordGroupWidth(word, initial) <= availableWidth) {
+            return initial;
+        }
+        int width = initial.widthDp;
+        int gap = initial.spacingDp;
+        while (gap > 0 && estimateWordGroupWidth(word,
+                new WordCellMetrics(width, initial.heightDp, initial.textSp, gap))
+                > availableWidth) {
+            gap--;
+        }
+        while (width > 1 && estimateWordGroupWidth(word,
+                new WordCellMetrics(width, initial.heightDp, initial.textSp, gap))
+                > availableWidth) {
+            width--;
+        }
+        float ratio = (float) width / Math.max(1, initial.widthDp);
+        int height = Math.max(12, Math.round(initial.heightDp * ratio));
+        int textSize = Math.max(7, Math.round(initial.textSp * ratio));
+        return new WordCellMetrics(width, height, textSize, gap);
+    }
+
+    /**
+     * Altura más precisa para tablets verticales: cada fila se mide usando
+     * el casillero más alto de las palabras que efectivamente entran en ella.
+     * La estimación anterior usaba la altura máxima de la escala incluso para
+     * palabras largas, y podía reducirlas innecesariamente.
+     */
+    private int estimatePortraitWordHeight(String phrase, WordDensity density,
+            int availableWidth) {
+        int rowWidth = 0;
+        int rowHeight = 0;
+        int totalHeight = 0;
+        int rows = 0;
+        int gap = dp(getWordHorizontalGap(density));
+
+        for (String word : phrase.split(" ")) {
+            if (word.isEmpty()) {
+                continue;
+            }
+            WordCellMetrics metrics = getWordCellMetrics(word.length(), density);
+            if (tabletPortraitTypographyMode) {
+                metrics = fitWholeWord(word, metrics, availableWidth);
+            }
+            int width = estimateWordGroupWidth(word, metrics);
+            if (width > availableWidth) {
+                return Integer.MAX_VALUE;
+            }
+            int height = dp(metrics.heightDp);
+            if (rowWidth > 0 && rowWidth + gap + width > availableWidth) {
+                totalHeight += rowHeight;
+                rows++;
+                rowWidth = 0;
+                rowHeight = 0;
+            }
+            rowWidth = rowWidth == 0 ? width : rowWidth + gap + width;
+            rowHeight = Math.max(rowHeight, height);
+        }
+        if (rowWidth > 0) {
+            totalHeight += rowHeight;
+            rows++;
+        }
+        return totalHeight + Math.max(0, rows - 1) * dp(getWordVerticalGap(density));
+    }
+
+    private int estimateWordHeight(int lines, WordDensity density) {
+        if (lines <= 0) {
+            return 0;
+        }
+        int rowHeight = dp(getDensityRowHeight(density));
+        return lines * rowHeight + Math.max(0, lines - 1) * dp(getWordVerticalGap(density));
+    }
+
+    private int getWordHorizontalGap(WordDensity density) {
+        switch (density) {
+            case NORMAL:
+                return tabletMode ? 14 : 10;
+            case COMPACT:
+                return tabletMode ? 11 : 8;
+            case DENSE:
+                return tabletMode ? 8 : 6;
+            case ULTRA:
+                return tabletMode ? 6 : 4;
+            case MINI:
+                return tabletMode ? 4 : 3;
+            case MICRO:
+                return 2;
+            default:
+                throw new IllegalArgumentException("Unknown word density: " + density);
+        }
+    }
+
+    private int getWordVerticalGap(WordDensity density) {
+        switch (density) {
+            case NORMAL:
+            case COMPACT:
+                return tabletMode ? 8 : 6;
+            case DENSE:
+                return tabletMode ? 6 : 4;
+            case ULTRA:
+                return tabletMode ? 4 : 3;
+            case MINI:
+                return tabletMode ? 3 : 2;
+            case MICRO:
+                return 2;
+            default:
+                throw new IllegalArgumentException("Unknown word density: " + density);
+        }
+    }
+
+    private int getDensityRowHeight(WordDensity density) {
+        switch (density) {
+            case NORMAL:
+                return tabletMode ? 48 : 40;
+            case COMPACT:
+                return tabletMode ? 42 : 34;
+            case DENSE:
+                return tabletMode ? 38 : 30;
+            case ULTRA:
+                return tabletMode ? 34 : 28;
+            case MINI:
+                return tabletMode ? 30 : 24;
+            case MICRO:
+                return tabletMode ? 24 : 21;
+            default:
+                throw new IllegalArgumentException("Unknown word density: " + density);
+        }
+    }
+
+    private static final class WordCellMetrics {
+        final int widthDp;
+        final int heightDp;
+        final int textSp;
+        final int spacingDp;
+
+        WordCellMetrics(int widthDp, int heightDp, int textSp, int spacingDp) {
+            this.widthDp = widthDp;
+            this.heightDp = heightDp;
+            this.textSp = textSp;
+            this.spacingDp = spacingDp;
+        }
+    }
+
+    private WordCellMetrics getWordCellMetrics(int length, WordDensity density) {
+        // Portrait tablets have enough room for larger answer cells. Width is
+        // still bounded by fitWholeWord(), and entire phrases are constrained
+        // by the measured word viewport height before choosing a density.
+        if (tabletPortraitTypographyMode) {
+            switch (density) {
+                case NORMAL:
+                    if (length > 13) return new WordCellMetrics(29, 46, 20, 2);
+                    if (length > 11) return new WordCellMetrics(34, 49, 22, 2);
+                    if (length > 9) return new WordCellMetrics(38, 52, 23, 2);
+                    return new WordCellMetrics(46, 54, 25, 3);
+                case COMPACT:
+                    if (length > 13) return new WordCellMetrics(26, 40, 18, 1);
+                    if (length > 11) return new WordCellMetrics(29, 42, 19, 1);
+                    if (length > 9) return new WordCellMetrics(33, 44, 21, 2);
+                    return new WordCellMetrics(38, 46, 22, 2);
+                case DENSE:
+                    if (length > 13) return new WordCellMetrics(23, 35, 16, 1);
+                    if (length > 10) return new WordCellMetrics(26, 37, 18, 1);
+                    return new WordCellMetrics(30, 39, 19, 1);
+                case ULTRA:
+                    if (length > 13) return new WordCellMetrics(19, 30, 15, 1);
+                    if (length > 10) return new WordCellMetrics(21, 31, 17, 1);
+                    return new WordCellMetrics(23, 32, 18, 1);
+                default:
+                    break; // Keep existing ULTRA/MINI/MICRO escape hatches.
+            }
+        }
+        if (tabletMode) {
+            switch (density) {
+                case NORMAL:
+                    if (length > 13) {
+                        return new WordCellMetrics(27, 42, 18, 2);
+                    } else if (length > 11) {
+                        return new WordCellMetrics(30, 44, 19, 2);
+                    } else if (length > 9) {
+                        return new WordCellMetrics(34, 46, 20, 2);
+                    }
+                    return new WordCellMetrics(38, 48, 21, 3);
+                case COMPACT:
+                    if (length > 13) {
+                        return new WordCellMetrics(24, 36, 16, 1);
+                    } else if (length > 11) {
+                        return new WordCellMetrics(27, 38, 17, 1);
+                    } else if (length > 9) {
+                        return new WordCellMetrics(30, 40, 18, 2);
+                    }
+                    return new WordCellMetrics(33, 40, 19, 2);
+                case DENSE:
+                    if (length > 13) {
+                        return new WordCellMetrics(21, 33, 15, 1);
+                    } else if (length > 10) {
+                        return new WordCellMetrics(23, 34, 16, 1);
+                    }
+                    return new WordCellMetrics(26, 35, 17, 1);
+                case ULTRA:
+                    if (length > 13) {
+                        return new WordCellMetrics(19, 30, 14, 1);
+                    } else if (length > 10) {
+                        return new WordCellMetrics(21, 31, 15, 1);
+                    }
+                    return new WordCellMetrics(23, 32, 16, 1);
+                case MINI:
+                    if (length > 13) {
+                        return new WordCellMetrics(18, 26, 12, 1);
+                    } else if (length > 10) {
+                        return new WordCellMetrics(19, 27, 13, 1);
+                    }
+                    return new WordCellMetrics(22, 29, 14, 1);
+                case MICRO:
+                    if (length > 13) {
+                        return new WordCellMetrics(15, 22, 10, 1);
+                    } else if (length > 10) {
+                        return new WordCellMetrics(17, 23, 11, 1);
+                    }
+                    return new WordCellMetrics(19, 24, 12, 1);
+                default:
+                    throw new IllegalArgumentException("Unknown word density: " + density);
+            }
+        }
+
+        switch (density) {
+            case NORMAL:
+                if (length > 13) {
+                    return new WordCellMetrics(22, 36, 16, 1);
+                } else if (length > 11) {
+                    return new WordCellMetrics(25, 38, 17, 1);
+                } else if (length > 9) {
+                    return new WordCellMetrics(28, 40, 18, 2);
+                }
+                return new WordCellMetrics(32, 40, 19, 2);
+            case COMPACT:
+                if (length > 13) {
+                    return new WordCellMetrics(20, 30, 14, 1);
+                } else if (length > 11) {
+                    return new WordCellMetrics(22, 32, 15, 1);
+                } else if (length > 9) {
+                    return new WordCellMetrics(25, 34, 16, 1);
+                }
+                return new WordCellMetrics(28, 34, 17, 1);
+            case DENSE:
+                if (length > 13) {
+                    return new WordCellMetrics(18, 28, 13, 1);
+                } else if (length > 10) {
+                    return new WordCellMetrics(20, 29, 14, 1);
+                }
+                return new WordCellMetrics(22, 30, 15, 1);
+            case ULTRA:
+                if (length > 13) {
+                    return new WordCellMetrics(16, 25, 12, 1);
+                } else if (length > 10) {
+                    return new WordCellMetrics(18, 26, 13, 1);
+                }
+                return new WordCellMetrics(20, 27, 14, 1);
+            case MINI:
+                if (length > 13) {
+                    return new WordCellMetrics(14, 21, 11, 1);
+                } else if (length > 10) {
+                    return new WordCellMetrics(16, 22, 11, 1);
+                }
+                return new WordCellMetrics(18, 24, 12, 1);
+            case MICRO:
+                if (length > 13) {
+                    return new WordCellMetrics(12, 18, 10, 1);
+                } else if (length > 10) {
+                    return new WordCellMetrics(14, 19, 10, 1);
+                }
+                return new WordCellMetrics(16, 20, 11, 1);
+            default:
+                throw new IllegalArgumentException("Unknown word density: " + density);
+        }
+    }
+
+    private View createWordGroup(
+            String secret, char[] visible, int start, int end, WordDensity density,
+            int availableWidth) {
+        int length = end - start;
+        WordCellMetrics metrics = fitWholeWord(secret.substring(start, end),
+                getWordCellMetrics(length, density), availableWidth);
 
         LinearLayout group = new LinearLayout(this);
         group.setOrientation(LinearLayout.HORIZONTAL);
@@ -834,28 +1220,31 @@ public class MainActivity extends AppCompatActivity {
             char secretChar = secret.charAt(i);
             TextView cell = new TextView(this);
             cell.setGravity(Gravity.CENTER);
-            cell.setTextSize(textSize);
+            cell.setTextSize(metrics.textSp);
             cell.setTypeface(cell.getTypeface(), android.graphics.Typeface.BOLD);
 
             LinearLayout.LayoutParams lp;
-            if (Character.isLetter(secretChar)) {
-                boolean revealed = visible[i] != '_';
-                lp = new LinearLayout.LayoutParams(dp(cellWidth), dp(cellHeight));
-                cell.setBackgroundResource(revealed
+            if (Character.isLetterOrDigit(secretChar)) {
+                boolean revealCharacter = !Character.isLetter(secretChar)
+                        || visible[i] != '_';
+                lp = new LinearLayout.LayoutParams(
+                        dp(metrics.widthDp), dp(metrics.heightDp));
+                cell.setBackgroundResource(revealCharacter
                         ? R.drawable.letter_cell_revealed
                         : R.drawable.letter_cell);
                 cell.setTextColor(ContextCompat.getColor(this,
-                        revealed ? R.color.letter_revealed_text : R.color.text_primary));
-                cell.setText(revealed ? String.valueOf(secretChar) : "");
+                        revealCharacter
+                                ? R.color.letter_revealed_text
+                                : R.color.text_primary));
+                cell.setText(revealCharacter ? String.valueOf(secretChar) : "");
             } else {
                 lp = new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.WRAP_CONTENT, dp(cellHeight));
+                        dp(PUNCTUATION_CELL_WIDTH_DP), dp(metrics.heightDp));
                 cell.setTextColor(ContextCompat.getColor(this, R.color.text_secondary));
                 cell.setText(String.valueOf(secretChar));
-                cell.setPadding(dp(2), 0, dp(2), 0);
             }
 
-            lp.setMargins(dp(spacing), 0, dp(spacing), 0);
+            lp.setMargins(dp(metrics.spacingDp), 0, dp(metrics.spacingDp), 0);
             group.addView(cell, lp);
         }
 
@@ -1022,20 +1411,12 @@ public class MainActivity extends AppCompatActivity {
         TextView version = card.findViewById(R.id.aboutVersion);
         version.setText(getString(R.string.about_version, getVersionName()));
 
-        card.findViewById(R.id.privacyPolicyButton)
-                .setOnClickListener(v -> showPrivacyOverlayFromAbout());
+        card.findViewById(R.id.privacyPolicyButton).setOnClickListener(v -> {
+            View privacy = displayOverlayCard(R.layout.overlay_privacy, 420, 650);
+            privacy.findViewById(R.id.closePrivacyButton).setOnClickListener(close -> hideOverlay());
+        });
 
         card.findViewById(R.id.closeAboutButton)
-                .setOnClickListener(v -> hideOverlay());
-    }
-
-    private void showPrivacyOverlayFromAbout() {
-        View card = replaceActiveOverlay(R.layout.overlay_privacy, 420, 650);
-        if (card == null) {
-            return;
-        }
-
-        card.findViewById(R.id.closePrivacyButton)
                 .setOnClickListener(v -> hideOverlay());
     }
 
@@ -1056,6 +1437,71 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    /**
+     * Grow dialog typography and controls only in portrait tablets. The guess
+     * and result cards are permanent views; their base sizes are remembered
+     * so rotating/restoring never compounds font or button scaling.
+     */
+    private boolean isTabletPortraitOverlayMode() {
+        return tabletMode && getResources().getConfiguration().orientation
+                == android.content.res.Configuration.ORIENTATION_PORTRAIT;
+    }
+
+    private void applyTabletOverlaySizing() {
+        if (guessOverlayCard == null || resultCard == null) {
+            return;
+        }
+        boolean largeGuess = guessOverlayVisible ? guessTabletDialogMode : isTabletPortraitOverlayMode();
+        boolean largeResult = isTabletPortraitOverlayMode();
+        setConstraintMaxWidth(guessOverlayCard, dp(largeGuess ? 480 : 356));
+        setConstraintMaxWidth(resultCard, dp(largeResult ? 480 : 356));
+        applyOverlayTextAndControls(guessOverlayCard, largeGuess);
+        applyOverlayTextAndControls(resultCard, largeResult);
+
+        TextView badge = guessOverlay.findViewById(R.id.guessOverlayBadge);
+        setSquareViewSize(badge, dp(largeGuess ? 60 : 48));
+    }
+
+    private void applyOverlayTextAndControls(View root, boolean larger) {
+        if (root instanceof TextView) {
+            TextView text = (TextView) root;
+            Float base = overlayBaseTextPx.get(text);
+            if (base == null) {
+                base = text.getTextSize();
+                overlayBaseTextPx.put(text, base);
+            }
+            float desiredSize = base * (larger ? 1.20f : 1.0f);
+            if (Math.abs(text.getTextSize() - desiredSize) > 0.25f) {
+                text.setTextSize(TypedValue.COMPLEX_UNIT_PX, desiredSize);
+            }
+
+            boolean button = root instanceof MaterialButton;
+            boolean radio = root instanceof android.widget.RadioButton;
+            if (button || radio) {
+                ViewGroup.LayoutParams params = root.getLayoutParams();
+                if (params != null && params.height > 0) {
+                    Integer oldHeight = overlayBaseHeightsPx.get(root);
+                    if (oldHeight == null) {
+                        oldHeight = params.height;
+                        overlayBaseHeightsPx.put(root, oldHeight);
+                    }
+                    int targetHeight = larger
+                            ? Math.max(oldHeight, dp(radio ? 46 : 52)) : oldHeight;
+                    if (params.height != targetHeight) {
+                        params.height = targetHeight;
+                        root.setLayoutParams(params);
+                    }
+                }
+            }
+        }
+        if (root instanceof ViewGroup) {
+            ViewGroup container = (ViewGroup) root;
+            for (int i = 0; i < container.getChildCount(); i++) {
+                applyOverlayTextAndControls(container.getChildAt(i), larger);
+            }
+        }
+    }
+
     private View showOverlay(int layoutRes, int maxWidthDp, int maxHeightDp,
                              boolean pauseGame) {
         if (overlayHost == null || overlayHost.getVisibility() == View.VISIBLE) {
@@ -1068,20 +1514,33 @@ public class MainActivity extends AppCompatActivity {
             overlayPaused = false;
         }
 
+        return displayOverlayCard(layoutRes, maxWidthDp, maxHeightDp);
+    }
+
+    private View displayOverlayCard(int layoutRes, int maxWidthDp, int maxHeightDp) {
         View card = getLayoutInflater().inflate(layoutRes, overlayHost, false);
 
         int availableWidth = overlayHost.getWidth() > 0
                 ? overlayHost.getWidth() - dp(36)
                 : getResources().getDisplayMetrics().widthPixels - dp(36);
-        int width = Math.min(dp(maxWidthDp), availableWidth);
+        boolean tabletDialog = isTabletPortraitOverlayMode();
+        int desiredWidthDp = tabletDialog
+                ? Math.min(520, Math.round(maxWidthDp * 1.24f)) : maxWidthDp;
+        int width = Math.min(dp(desiredWidthDp), availableWidth);
 
         int height = FrameLayout.LayoutParams.WRAP_CONTENT;
         if (maxHeightDp > 0) {
             int hostHeight = overlayHost.getHeight() > 0
                     ? overlayHost.getHeight()
                     : getResources().getDisplayMetrics().heightPixels;
-            int availableHeight = hostHeight - dp(72);
-            height = Math.min(dp(maxHeightDp), availableHeight);
+            int availableHeight = hostHeight - dp(tabletDialog ? 56 : 72);
+            int desiredHeight = tabletDialog
+                    ? Math.round(maxHeightDp * 1.13f) : maxHeightDp;
+            height = Math.min(dp(desiredHeight), availableHeight);
+        }
+
+        if (tabletDialog) {
+            applyOverlayTextAndControls(card, true);
         }
 
         FrameLayout.LayoutParams params =
@@ -1107,47 +1566,6 @@ public class MainActivity extends AppCompatActivity {
                 .scaleX(1f)
                 .scaleY(1f)
                 .setDuration(170)
-                .setInterpolator(new DecelerateInterpolator())
-                .start();
-
-        return card;
-    }
-
-    private View replaceActiveOverlay(int layoutRes, int maxWidthDp,
-                                      int maxHeightDp) {
-        if (overlayHost == null || overlayHost.getVisibility() != View.VISIBLE) {
-            return null;
-        }
-
-        View card = getLayoutInflater().inflate(layoutRes, overlayHost, false);
-
-        int availableWidth = overlayHost.getWidth() > 0
-                ? overlayHost.getWidth() - dp(36)
-                : getResources().getDisplayMetrics().widthPixels - dp(36);
-        int width = Math.min(dp(maxWidthDp), availableWidth);
-
-        int height = FrameLayout.LayoutParams.WRAP_CONTENT;
-        if (maxHeightDp > 0) {
-            int hostHeight = overlayHost.getHeight() > 0
-                    ? overlayHost.getHeight()
-                    : getResources().getDisplayMetrics().heightPixels;
-            int availableHeight = hostHeight - dp(72);
-            height = Math.min(dp(maxHeightDp), availableHeight);
-        }
-
-        FrameLayout.LayoutParams params =
-                new FrameLayout.LayoutParams(width, height, Gravity.CENTER);
-
-        overlayHost.removeAllViews();
-        overlayHost.addView(card, params);
-        activeOverlayCard = card;
-
-        card.setScaleX(0.96f);
-        card.setScaleY(0.96f);
-        card.animate()
-                .scaleX(1f)
-                .scaleY(1f)
-                .setDuration(150)
                 .setInterpolator(new DecelerateInterpolator())
                 .start();
 
@@ -1203,7 +1621,7 @@ public class MainActivity extends AppCompatActivity {
                     .getPackageInfo(getPackageName(), 0)
                     .versionName;
         } catch (Exception ignored) {
-            return "1.0.0";
+            return "1.1.0-rc6.1";
         }
     }
 
@@ -1277,6 +1695,8 @@ public class MainActivity extends AppCompatActivity {
             case "cities": id = R.id.categoryCities; break;
             case "car_brands": id = R.id.categoryCarBrands; break;
             case "rock_bands": id = R.id.categoryRockBands; break;
+            case "football_teams": id = R.id.categoryFootballTeams; break;
+            case "movies": id = R.id.categoryMovies; break;
             default: id = R.id.categoryCountries;
         }
         ((RadioGroup) root.findViewById(R.id.categoryGroup)).check(id);
@@ -1297,6 +1717,8 @@ public class MainActivity extends AppCompatActivity {
         if (id == R.id.categoryCities) return "cities";
         if (id == R.id.categoryCarBrands) return "car_brands";
         if (id == R.id.categoryRockBands) return "rock_bands";
+        if (id == R.id.categoryFootballTeams) return "football_teams";
+        if (id == R.id.categoryMovies) return "movies";
         return "countries";
     }
 
@@ -1317,6 +1739,8 @@ public class MainActivity extends AppCompatActivity {
             case "cities": return getString(R.string.category_cities);
             case "car_brands": return getString(R.string.category_car_brands);
             case "rock_bands": return getString(R.string.category_rock_bands);
+            case "football_teams": return getString(R.string.category_football_teams);
+            case "movies": return getString(R.string.category_movies);
             default: return getString(R.string.category_countries);
         }
     }
@@ -1354,16 +1778,15 @@ public class MainActivity extends AppCompatActivity {
         if (gameScroll == null || contentColumn == null) {
             return;
         }
-
-        // Esperar a que Android termine de medir palabra, teclado y visibilidades.
-        gameScroll.post(() -> contentColumn.post(this::applyAdaptiveVerticalLayout));
+        gameScroll.post(this::applyAdaptiveVerticalLayout);
     }
 
+    /**
+     * RC7.6: distribuir el espacio extra de tablets verticales entre la imagen,
+     * el reloj y el panel de palabras. El resto permanece como en RC7.5.
+     * El tamaño de estos bloques no depende de la respuesta elegida.
+     */
     private void applyAdaptiveVerticalLayout() {
-        if (gameScroll == null || contentColumn == null) {
-            return;
-        }
-
         int viewportHeight = gameScroll.getHeight();
         int viewportWidth = gameScroll.getWidth();
         if (viewportHeight <= 0 || viewportWidth <= 0) {
@@ -1372,248 +1795,230 @@ public class MainActivity extends AppCompatActivity {
 
         boolean wideWindow = viewportWidth >= dp(TABLET_VIEWPORT_DP);
         boolean widePortrait = wideWindow && viewportHeight > viewportWidth;
-        boolean compactByHeight = viewportHeight < dp(COMPACT_VIEWPORT_DP);
+        boolean shortViewport = viewportHeight < dp(wideWindow ? 540 : COMPACT_VIEWPORT_DP);
 
-        // First pass: choose the presentation from the actual window size.
-        applyResponsivePresentation(compactByHeight, wideWindow, widePortrait);
-        contentColumn.requestLayout();
-
-        // Second pass: measure what the chosen presentation really needs.
-        // If it overflows vertically, compact it regardless of the nominal
-        // height threshold. This covers landscape tablets, split screen,
-        // foldables and unusual system-bar configurations.
-        contentColumn.post(() -> {
-            int currentViewportHeight = gameScroll.getHeight();
-            int naturalHeight = contentColumn.getHeight();
-            int safetyMargin = dp(wideWindow ? 14 : 8);
-
-            boolean contentDoesNotFit =
-                    naturalHeight + safetyMargin > currentViewportHeight;
-            boolean compactRequired = compactByHeight || contentDoesNotFit;
-
-            if (compactRequired != compactHeightMode) {
-                applyResponsivePresentation(
-                        compactRequired, wideWindow, widePortrait);
-                contentColumn.requestLayout();
-
-                contentColumn.post(() ->
-                        finalizeResponsivePositioning(
-                                wideWindow, widePortrait, compactRequired));
-                return;
-            }
-
-            finalizeResponsivePositioning(
-                    wideWindow, widePortrait, compactRequired);
-        });
-    }
-
-    private void finalizeResponsivePositioning(
-            boolean wideWindow,
-            boolean widePortrait,
-            boolean compact) {
-        if (compact) {
-            // Compact layouts stay close to the edges of the usable viewport.
-            // Scrolling remains a last-resort fallback.
-            setActionBarBottomMargin(wideWindow ? dp(8) : dp(6));
-            setContentVerticalBias(0.5f);
-            return;
-        }
-
-        if (wideWindow) {
-            // Wide layouts keep the game content attached to the action bar.
-            // In portrait, the entire game+actions composition is centered
-            // using the real spare height. RC3 capped this value at 140dp,
-            // which left the composition visibly too low on tall tablets.
-            setContentVerticalBias(1.0f);
-
-            int parentHeight = screenContent.getHeight();
-            int topHeight = topBar.getHeight();
-            int actionHeight = actionBar.getHeight();
-            int contentHeight = contentColumn.getHeight();
-            int desiredGap = dp(widePortrait ? 18 : 14);
-
-            int spare = parentHeight
-                    - topHeight
-                    - actionHeight
-                    - contentHeight
-                    - desiredGap;
-
-            int centeredBottomMargin = Math.max(dp(10), spare / 2);
-
-            if (widePortrait) {
-                // A generous safety cap only prevents absurd positioning on
-                // unusually tall/freeform windows; normal tablets use the
-                // full calculated centering distance.
-                setActionBarBottomMargin(
-                        Math.min(centeredBottomMargin, dp(280)));
-            } else {
-                // Landscape behavior from RC3 is intentionally preserved.
-                setActionBarBottomMargin(
-                        Math.min(centeredBottomMargin, dp(140)));
-            }
-
-            int baseHeight =
-                    getResources().getDimensionPixelSize(R.dimen.top_card_height);
-            setTopCardHeight(
-                    widePortrait ? baseHeight + dp(18) : baseHeight);
-
-            contentColumn.requestLayout();
-            return;
-        }
-
-        // Existing phone behavior: centered block with restrained growth on
-        // tall displays.
-        setActionBarBottomMargin(dp(6));
-        setContentVerticalBias(0.5f);
-
-        int baseCardHeight =
-                getResources().getDimensionPixelSize(R.dimen.top_card_height);
-        setTopCardHeight(baseCardHeight);
-        contentColumn.requestLayout();
-
-        contentColumn.post(() -> {
-            if (compactHeightMode || tabletMode) {
-                return;
-            }
-
-            int currentViewportHeight = gameScroll.getHeight();
-            int naturalHeight = contentColumn.getHeight();
-            int extra = currentViewportHeight - naturalHeight - dp(8);
-
-            if (extra <= 0) {
-                return;
-            }
-
-            int maxCardGrowth = dp(54);
-            int cardGrowth =
-                    Math.min(maxCardGrowth, Math.round(extra * 0.34f));
-            setTopCardHeight(baseCardHeight + cardGrowth);
-            contentColumn.requestLayout();
-        });
-    }
-
-    private void applyResponsivePresentation(
-            boolean compact,
-            boolean wideWindow,
-            boolean widePortrait) {
-        boolean modeChanged =
-                compactHeightMode != compact || tabletMode != wideWindow;
-        compactHeightMode = compact;
+        compactHeightMode = shortViewport;
         tabletMode = wideWindow;
+        spaciousTabletPortraitMode = widePortrait && viewportHeight >= dp(860);
+        tabletPortraitTypographyMode = widePortrait && viewportHeight >= dp(680);
 
         applyWidePortraitWidth(wideWindow, widePortrait);
+        applyPortraitCardWeights(widePortrait);
+        applyFlexibleSpaceWeights(spaciousTabletPortraitMode);
+        applyResponsiveSideMargins(viewportWidth, wideWindow);
+        applyStableHeaderAndActions(wideWindow, shortViewport);
+        applyStableWordArea(wideWindow, shortViewport);
+        applyStableKeyboard(wideWindow, shortViewport);
+        applyStableTopArea(wideWindow, widePortrait, shortViewport,
+                viewportWidth, viewportHeight);
+        applyKeyboardSizeForCurrentMode();
+        applyTabletOverlaySizing();
 
-        int baseCardHeight =
-                getResources().getDimensionPixelSize(R.dimen.top_card_height);
+        // El viewport de palabras se recalcula tras el cambio de altura.
+        if (currentWord != null) {
+            wordViewport.post(() -> renderWord(wordRevealed));
+        }
+    }
 
-        int compactCardHeight =
-                wideWindow ? dp(188) : dp(165);
-        int normalCardHeight =
-                widePortrait ? baseCardHeight + dp(18) : baseCardHeight;
-        setTopCardHeight(compact ? compactCardHeight : normalCardHeight);
+    /** En pantallas angostas se recuperan algunos dp laterales útiles. */
+    private void applyResponsiveSideMargins(int viewportWidth, boolean wideWindow) {
+        int sideMargin = wideWindow
+                ? getResources().getDimensionPixelSize(R.dimen.screen_side_margin)
+                : dp(viewportWidth < dp(380) ? 10 : 14);
+        setSideMargins(topBar, sideMargin);
+        setSideMargins(contentColumn, sideMargin);
+        setSideMargins(actionBar, sideMargin);
+    }
 
+    private void setSideMargins(View view, int margin) {
+        ViewGroup.MarginLayoutParams params =
+                (ViewGroup.MarginLayoutParams) view.getLayoutParams();
+        if (params.getMarginStart() == margin && params.getMarginEnd() == margin) {
+            return;
+        }
+        params.setMarginStart(margin);
+        params.setMarginEnd(margin);
+        view.setLayoutParams(params);
+    }
+
+    /**
+     * Distribución vertical sin hueco central excesivo, con reserva explícita
+     * para teclado y para respuestas largas. El panel tiene un alto fijo para
+     * cada tamaño de ventana, y su contenido excepcionalmente largo scrollea.
+     * Los espacios flexibles absorben exclusivamente el alto sobrante.
+     */
+    private void applyStableTopArea(boolean wideWindow, boolean widePortrait,
+            boolean shortViewport, int viewportWidth, int viewportHeight) {
+        int desiredCard;
+        int baseHeight = getResources().getDimensionPixelSize(R.dimen.top_card_height);
+        if (wideWindow) {
+            if (spaciousTabletPortraitMode) {
+                // Recuperar ~23% de altura respecto de RC7.4 sin agrandar
+                // la tarjeta más allá de un límite útil en tablets grandes.
+                desiredCard = Math.min(dp(430), Math.round(baseHeight * 1.30f));
+            } else {
+                desiredCard = widePortrait ? baseHeight + dp(18)
+                        : (shortViewport ? Math.min(baseHeight, dp(220)) : baseHeight);
+            }
+        } else {
+            // En teléfonos medianos: personaje y reloj protagonistas.
+            int idealHeight = Math.min(dp(270), Math.max(dp(180),
+                    dp(180) + Math.round(
+                            Math.max(0, viewportHeight - dp(530)) * 0.50f)));
+
+            // Si la imagen ya ocupa el ancho posible, no generar alto vacío.
+            int side = viewportWidth < dp(380) ? dp(10) : dp(14);
+            int contentWidth = Math.min(
+                    viewportWidth - 2 * side,
+                    getResources().getDimensionPixelSize(R.dimen.content_max_width));
+            float characterWidth = (contentWidth - dp(12)) * (1.6875f / 2.6875f);
+            int widthLimitedHeight = Math.round(
+                    (characterWidth - dp(16)) * 300f / 244f + dp(16));
+            desiredCard = Math.min(idealHeight, widthLimitedHeight);
+        }
+
+        // Una tablet horizontal suele disponer de mucho ancho pero menos
+        // alto: privilegiar la presencia simultánea de todos los controles.
+        int desiredWord;
+        if (wideWindow) {
+            if (widePortrait) {
+                desiredWord = dp(210) + Math.max(0,
+                        Math.min(dp(34), (viewportHeight - dp(680)) / 8));
+            } else {
+                desiredWord = viewportHeight < dp(540) ? dp(154) : dp(194);
+            }
+        } else if (viewportHeight < dp(470)) {
+            desiredWord = dp(122);
+        } else if (shortViewport) {
+            desiredWord = dp(150);
+        } else if (viewportHeight < dp(760)) {
+            desiredWord = dp(170);
+        } else {
+            desiredWord = dp(184);
+        }
+
+        // Sumar alturas efectivas y márgenes para evitar que la columna se
+        // desborde en un teléfono pequeño o una tablet en horizontal.
+        int keyboardHeight = 3 * (getKeyboardKeyHeight() + 2 * getKeyboardMargin());
+        int columnMargin = shortViewport && !wideWindow ? 6 : 8;
+        int wordGap = shortViewport && !wideWindow ? 7 : 10;
+        int keyboardGap = shortViewport && !wideWindow ? 6 : 8;
+        int availableForCards = viewportHeight - keyboardHeight
+                - dp(2 * columnMargin + wordGap + keyboardGap + 4);
+
+        if (widePortrait) {
+            // RC7.6: usar el sobrante real, no porcentajes fijos sobre toda
+            // la pantalla. Se conserva aire visual arriba y debajo del teclado.
+            // Se amplía primero el bloque personaje/reloj y luego el panel de
+            // respuestas, para que títulos largos también ganen legibilidad.
+            int breathingRoom = Math.max(dp(28),
+                    Math.min(dp(70), Math.round(viewportHeight * 0.06f)));
+            int extra = Math.max(0, availableForCards - desiredCard
+                    - desiredWord - breathingRoom);
+            int cardBonus = Math.min(dp(150), Math.round(extra * 0.70f));
+            int wordBonus = Math.min(dp(90), extra - cardBonus);
+            desiredCard += cardBonus;
+            desiredWord += wordBonus;
+        }
+
+        // En tablets horizontales, no dejar el reloj reducido a una franja.
+        int minCard = dp(wideWindow ? (widePortrait ? 140 : 150) : 105);
+        int minWord = dp(108);
+        int wordHeight = Math.min(desiredWord,
+                Math.max(minWord, availableForCards - minCard));
+        int cardHeight = Math.min(desiredCard,
+                Math.max(minCard, availableForCards - wordHeight));
+
+        // Para viewports inusualmente bajos, reducir primero el panel antes
+        // de comprometer el reloj y el personaje. En el panel queda scroll.
+        if (cardHeight + wordHeight > availableForCards) {
+            cardHeight = Math.max(dp(95), availableForCards - minWord);
+            wordHeight = Math.max(dp(85), availableForCards - cardHeight);
+        }
+        setTopCardHeight(cardHeight);
+        setViewHeight(wordCard, wordHeight);
+
+        int panelMargin = wideWindow ? dp(9) : dp(8);
+        ViewGroup.MarginLayoutParams panelParams =
+                (ViewGroup.MarginLayoutParams) characterPanel.getLayoutParams();
+        if (panelParams.leftMargin != panelMargin || panelParams.topMargin != panelMargin) {
+            panelParams.setMargins(panelMargin, panelMargin, panelMargin, panelMargin);
+            characterPanel.setLayoutParams(panelParams);
+        }
+
+        // En tablet vertical el ancho extra de la tarjeta y estos márgenes
+        // permiten que el gráfico del reloj (no sólo su contenedor) crezca.
+        clockContent.setPadding(
+                dp(widePortrait ? 6 : (wideWindow ? 10 : 8)),
+                dp(widePortrait ? 12 : (wideWindow ? 16 : 14)),
+                dp(widePortrait ? 6 : (wideWindow ? 10 : 8)),
+                dp(widePortrait ? 12 : (wideWindow ? 14 : 12)));
+        int clockInset = dp(widePortrait ? 1 : 2);
+        clockImage.setPadding(clockInset, clockInset, clockInset, clockInset);
+        // RC7.10: less visually dominant clock in tablet portrait.
+        // Seconds stay at their successful RC7.9 size.
+        float clockScale = widePortrait ? 0.80f : 1.0f;
+        clockImage.setScaleX(clockScale);
+        clockImage.setScaleY(clockScale);
+        // RC7.9: dar más protagonismo al contador (+~14%) sin alterar
+        // las tarjetas ni los tamaños en teléfonos o tablets horizontales.
+        timeValue.setTextSize(widePortrait ? (spaciousTabletPortraitMode ? 41f : 33f)
+                : (wideWindow ? 27f
+                : (!shortViewport && cardHeight >= dp(240) ? 27f : 24f)));
+    }
+
+    private void applyStableWordArea(boolean wideWindow, boolean shortViewport) {
         ViewGroup.MarginLayoutParams columnParams =
                 (ViewGroup.MarginLayoutParams) contentColumn.getLayoutParams();
-        columnParams.topMargin =
-                compact ? dp(4) : (wideWindow ? dp(10) : dp(10));
-        columnParams.bottomMargin =
-                compact ? dp(4) : (wideWindow ? dp(10) : dp(10));
+        columnParams.topMargin = dp(shortViewport && !wideWindow ? 6 : 8);
+        columnParams.bottomMargin = dp(shortViewport && !wideWindow ? 6 : 8);
         contentColumn.setLayoutParams(columnParams);
-        contentColumn.setPadding(
-                contentColumn.getPaddingLeft(),
-                contentColumn.getPaddingTop(),
-                contentColumn.getPaddingRight(),
-                compact ? dp(2) : (wideWindow ? dp(8) : dp(8)));
-
-        ViewGroup.MarginLayoutParams characterPanelParams =
-                (ViewGroup.MarginLayoutParams) characterPanel.getLayoutParams();
-        int characterMargin =
-                compact ? dp(5) : (wideWindow ? dp(9) : dp(8));
-        characterPanelParams.setMargins(
-                characterMargin, characterMargin,
-                characterMargin, characterMargin);
-        characterPanel.setLayoutParams(characterPanelParams);
-
-        clockContent.setPadding(
-                dp(wideWindow ? 10 : 8),
-                compact
-                        ? dp(wideWindow ? 8 : 8)
-                        : dp(wideWindow ? 16 : 16),
-                dp(wideWindow ? 10 : 8),
-                compact
-                        ? dp(wideWindow ? 7 : 7)
-                        : dp(wideWindow ? 14 : 14));
-
-        timeValue.setTextSize(
-                compact
-                        ? (wideWindow ? 22f : 20f)
-                        : (widePortrait ? 29f : (wideWindow ? 27f : 24f)));
 
         ViewGroup.MarginLayoutParams wordCardParams =
                 (ViewGroup.MarginLayoutParams) wordCard.getLayoutParams();
-        wordCardParams.topMargin =
-                compact ? dp(7) : (wideWindow ? dp(13) : dp(14));
+        wordCardParams.topMargin = dp(shortViewport && !wideWindow ? 7 : 10);
         wordCard.setLayoutParams(wordCardParams);
 
         wordContent.setPadding(
                 dp(wideWindow ? 14 : 12),
-                compact ? dp(5) : (wideWindow ? dp(9) : dp(10)),
+                dp(shortViewport && !wideWindow ? 5 : 7),
                 dp(wideWindow ? 14 : 12),
-                compact ? dp(6) : (wideWindow ? dp(10) : dp(12)));
+                dp(shortViewport && !wideWindow ? 5 : 7));
 
-        categoryValue.setTextSize(
-                compact
-                        ? (wideWindow ? 17f : 16f)
-                        : (widePortrait ? 21f : (wideWindow ? 20f : 18f)));
+        // Category/status typography is device-driven, never title-driven.
+        categoryLabel.setTextSize(tabletPortraitTypographyMode ? 15f : 10f);
+        categoryValue.setTextSize(tabletPortraitTypographyMode ? 27f
+                : (wideWindow ? 20f : 18f));
+        readyMessage.setTextSize(tabletPortraitTypographyMode ? 18f
+                : (wideWindow ? 14f : 13f));
 
         ViewGroup.MarginLayoutParams readyParams =
                 (ViewGroup.MarginLayoutParams) readyMessage.getLayoutParams();
-        readyParams.topMargin =
-                compact ? dp(5) : (wideWindow ? dp(10) : dp(12));
+        readyParams.topMargin = dp(4);
         readyMessage.setLayoutParams(readyParams);
-        readyMessage.setTextSize(
-                compact
-                        ? (wideWindow ? 12.5f : 12f)
-                        : (wideWindow ? 14f : 13f));
 
-        ViewGroup.MarginLayoutParams wordContainerParams =
-                (ViewGroup.MarginLayoutParams) wordContainer.getLayoutParams();
-        wordContainerParams.topMargin =
-                compact ? dp(4) : (wideWindow ? dp(8) : dp(10));
-        wordContainer.setLayoutParams(wordContainerParams);
-
-        int wordMinHeight;
-        if (compact) {
-            wordMinHeight = wideWindow ? dp(58) : dp(52);
-        } else {
-            wordMinHeight = wideWindow ? dp(96) : dp(88);
-        }
-        wordContainer.setMinimumHeight(wordMinHeight);
-
-        wordContainer.setPadding(
-                wordContainer.getPaddingLeft(),
-                compact ? dp(2) : (wideWindow ? dp(5) : dp(5)),
-                wordContainer.getPaddingRight(),
-                compact ? dp(2) : (wideWindow ? dp(5) : dp(5)));
-
-        ViewGroup.MarginLayoutParams keyboardParams =
-                (ViewGroup.MarginLayoutParams) keyboardGrid.getLayoutParams();
-        keyboardParams.topMargin =
-                compact ? dp(6) : (wideWindow ? dp(13) : dp(16));
-        keyboardGrid.setLayoutParams(keyboardParams);
-
-        applyHeaderAndActionBarSize(compact, wideWindow);
-        applyKeyboardSizeForCurrentMode();
-
-        if (modeChanged && currentWord != null) {
-            renderWord(false);
-        }
+        ViewGroup.MarginLayoutParams wordViewportParams =
+                (ViewGroup.MarginLayoutParams) wordViewport.getLayoutParams();
+        wordViewportParams.topMargin = dp(3);
+        wordViewport.setLayoutParams(wordViewportParams);
+        wordContainer.setMinimumHeight(0);
+        wordContainer.setPadding(0, dp(2), 0, dp(2));
     }
 
-    private void applyHeaderAndActionBarSize(boolean compact, boolean wideWindow) {
+    private void applyStableKeyboard(boolean wideWindow, boolean shortViewport) {
+        ViewGroup.MarginLayoutParams keyboardParams =
+                (ViewGroup.MarginLayoutParams) keyboardGrid.getLayoutParams();
+        keyboardParams.topMargin = dp(shortViewport && !wideWindow ? 6 : 8);
+        keyboardGrid.setLayoutParams(keyboardParams);
+        applyKeyboardSizeForCurrentMode();
+    }
+
+    private void applyStableHeaderAndActions(boolean wideWindow, boolean shortViewport) {
         int headerHeight = wideWindow ? dp(58) : dp(52);
         setViewHeight(topBar, headerHeight);
-        titleView.setTextSize(wideWindow ? 23f : 21f);
+        titleView.setTextSize(tabletPortraitTypographyMode ? 29f
+                : (wideWindow ? 23f : 21f));
+        timeLabel.setTextSize(tabletPortraitTypographyMode ? 20f : 11f);
 
         int headerButtonSize = wideWindow ? dp(50) : dp(48);
         setSquareViewSize(preferencesButton, headerButtonSize);
@@ -1621,84 +2026,161 @@ public class MainActivity extends AppCompatActivity {
 
         ViewGroup.MarginLayoutParams actionParams =
                 (ViewGroup.MarginLayoutParams) actionBar.getLayoutParams();
-
-        actionParams.height =
-                wideWindow ? dp(62) : dp(56);
+        actionParams.height = wideWindow ? dp(62) : dp(shortViewport ? 52 : 56);
+        actionParams.bottomMargin = dp(6);
         actionBar.setLayoutParams(actionParams);
 
-        int actionButtonHeight =
-                wideWindow ? dp(50) : dp(48);
-        setViewHeight(startButton, actionButtonHeight);
-        setViewHeight(stopButton, actionButtonHeight);
-        setViewHeight(guessButton, actionButtonHeight);
+        int buttonHeight = wideWindow ? dp(50) : dp(shortViewport ? 46 : 48);
+        setViewHeight(startButton, buttonHeight);
+        setViewHeight(stopButton, buttonHeight);
+        setViewHeight(guessButton, buttonHeight);
 
-        float actionTextSize = wideWindow ? 13f : 12f;
-        startButton.setTextSize(actionTextSize);
-        stopButton.setTextSize(actionTextSize);
-        guessButton.setTextSize(actionTextSize);
-
-        if (wideWindow) {
-            startButton.setIconSize(dp(20));
-            stopButton.setIconSize(dp(20));
-            guessButton.setIconSize(dp(20));
+        // Autosizing depends only on phone width/height class. It is not tied
+        // to the current word and therefore cannot cause visible jumps.
+        if (!wideWindow) {
+            configureCompactActionButton(startButton, 9f, 12f, dp(16), 0.82f);
+            configureCompactActionButton(stopButton, 9f, 12f, dp(16), 1.00f);
+            configureCompactActionButton(guessButton, 9f, 12f, dp(17), 1.22f);
+            setActionButtonMarginsCompact();
         } else {
-            startButton.setIconSize(dp(18));
-            stopButton.setIconSize(dp(18));
-            guessButton.setIconSize(dp(19));
+            float actionTextSp = tabletPortraitTypographyMode ? 17f : 13f;
+            resetActionButtonAutoSize(startButton, actionTextSp);
+            resetActionButtonAutoSize(stopButton, actionTextSp);
+            resetActionButtonAutoSize(guessButton, actionTextSp);
+            int actionIcon = dp(tabletPortraitTypographyMode ? 23 : 20);
+            startButton.setIconSize(actionIcon);
+            stopButton.setIconSize(actionIcon);
+            guessButton.setIconSize(actionIcon);
+            restoreActionButtonWeightsAndMargins();
         }
     }
 
-    private void applyKeyboardSizeForCurrentMode() {
-        int keyHeight;
-        int margin;
-        float textSize;
-
-        if (compactHeightMode) {
-            keyHeight = tabletMode ? dp(38) : dp(36);
-            margin = dp(1);
-            textSize = tabletMode ? 14.5f : 13.5f;
-        } else {
-            keyHeight =
-                    getResources().getDimensionPixelSize(R.dimen.keyboard_key_height);
-            margin = tabletMode ? dp(3) : dp(2);
-            textSize = tabletMode ? 17f : 15f;
+    private int getKeyboardKeyHeight() {
+        if (tabletMode) {
+            int base = getResources().getDimensionPixelSize(R.dimen.keyboard_key_height);
+            // Sólo modo tablet vertical amplia: ~18-20% más altura.
+            return spaciousTabletPortraitMode ? base + dp(10) : base;
         }
+        return compactHeightMode ? dp(36) : dp(42);
+    }
 
-        for (MaterialButton button : keyboardButtons.values()) {
-            ViewGroup.LayoutParams rawParams = button.getLayoutParams();
-            if (!(rawParams instanceof GridLayout.LayoutParams)) {
+    private int getKeyboardMargin() {
+        if (tabletMode) {
+            return dp(spaciousTabletPortraitMode ? 3 : 2);
+        }
+        return dp(compactHeightMode ? 1 : 2);
+    }
+
+    private float getKeyboardTextSize() {
+        if (tabletMode) {
+            return tabletPortraitTypographyMode ? 21f
+                    : (spaciousTabletPortraitMode ? 19f : 17f);
+        }
+        return compactHeightMode ? 14f : 15f;
+    }
+
+    private void applyKeyboardSizeForCurrentMode() {
+        int keyHeight = getKeyboardKeyHeight();
+        int margin = getKeyboardMargin();
+        float textSize = getKeyboardTextSize();
+        int visualColumns = getKeyboardVisualColumns();
+
+        keyboardGrid.setColumnCount(visualColumns * 2);
+        String[] letters = getKeyboardLetters();
+
+        for (int i = 0; i < letters.length; i++) {
+            MaterialButton button = keyboardButtons.get(letters[i].charAt(0));
+            if (button == null) {
                 continue;
             }
-
-            GridLayout.LayoutParams params =
-                    (GridLayout.LayoutParams) rawParams;
-            params.height = keyHeight;
-            params.setMargins(margin, margin, margin, margin);
+            GridLayout.LayoutParams params = createKeyboardLayoutParams(
+                    i, letters.length, visualColumns, keyHeight, margin);
             button.setLayoutParams(params);
             button.setTextSize(textSize);
         }
     }
 
-    private void applyWidePortraitWidth(
-            boolean wideWindow,
-            boolean widePortrait) {
+    private void configureCompactActionButton(
+            MaterialButton button,
+            float minSp,
+            float maxSp,
+            int iconSize,
+            float weight) {
+        TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
+                button,
+                Math.round(minSp),
+                Math.round(maxSp),
+                1,
+                TypedValue.COMPLEX_UNIT_SP);
+        button.setIconSize(iconSize);
+        button.setIconPadding(dp(1));
+        button.setPadding(dp(2), 0, dp(2), 0);
+
+        LinearLayout.LayoutParams params =
+                (LinearLayout.LayoutParams) button.getLayoutParams();
+        params.weight = weight;
+        button.setLayoutParams(params);
+    }
+
+    private void resetActionButtonAutoSize(MaterialButton button, float textSizeSp) {
+        TextViewCompat.setAutoSizeTextTypeWithDefaults(
+                button, TextViewCompat.AUTO_SIZE_TEXT_TYPE_NONE);
+        button.setTextSize(TypedValue.COMPLEX_UNIT_SP, textSizeSp);
+    }
+
+    private void setActionButtonMarginsCompact() {
+        LinearLayout.LayoutParams startParams =
+                (LinearLayout.LayoutParams) startButton.getLayoutParams();
+        startParams.setMarginEnd(dp(2));
+        startButton.setLayoutParams(startParams);
+
+        LinearLayout.LayoutParams stopParams =
+                (LinearLayout.LayoutParams) stopButton.getLayoutParams();
+        stopParams.setMarginStart(dp(2));
+        stopParams.setMarginEnd(dp(2));
+        stopButton.setLayoutParams(stopParams);
+
+        LinearLayout.LayoutParams guessParams =
+                (LinearLayout.LayoutParams) guessButton.getLayoutParams();
+        guessParams.setMarginStart(dp(2));
+        guessButton.setLayoutParams(guessParams);
+    }
+
+    private void restoreActionButtonWeightsAndMargins() {
+        LinearLayout.LayoutParams startParams =
+                (LinearLayout.LayoutParams) startButton.getLayoutParams();
+        startParams.weight = 0.90f;
+        startParams.setMarginEnd(dp(4));
+        startButton.setLayoutParams(startParams);
+
+        LinearLayout.LayoutParams stopParams =
+                (LinearLayout.LayoutParams) stopButton.getLayoutParams();
+        stopParams.weight = 1.00f;
+        stopParams.setMarginStart(dp(4));
+        stopParams.setMarginEnd(dp(4));
+        stopButton.setLayoutParams(stopParams);
+
+        LinearLayout.LayoutParams guessParams =
+                (LinearLayout.LayoutParams) guessButton.getLayoutParams();
+        guessParams.weight = 1.15f;
+        guessParams.setMarginStart(dp(4));
+        guessButton.setLayoutParams(guessParams);
+    }
+
+    private void applyWidePortraitWidth(boolean wideWindow, boolean widePortrait) {
         int resourceMaxWidth =
                 getResources().getDimensionPixelSize(R.dimen.content_max_width);
-
         int targetMaxWidth = resourceMaxWidth;
 
         if (wideWindow && widePortrait) {
-            // Use roughly 84% of the real viewport, with a sensible cap.
-            // This makes portrait tablets feel intentionally designed rather
-            // than like a phone layout floating in the middle.
             int viewportWidth = gameScroll.getWidth();
-            int proportionalWidth = Math.round(viewportWidth * 0.84f);
-            targetMaxWidth = Math.min(
-                    proportionalWidth,
-                    dp(760));
-            targetMaxWidth = Math.max(
-                    targetMaxWidth,
-                    resourceMaxWidth);
+            // RC7.5: aprovechar un poco más el ancho en tablet vertical,
+            // sin tocar el ancho de tablets horizontales ni teléfonos.
+            float fraction = spaciousTabletPortraitMode ? 0.90f : 0.84f;
+            int maxWidth = spaciousTabletPortraitMode ? dp(820) : dp(760);
+            int proportionalWidth = Math.round(viewportWidth * fraction);
+            targetMaxWidth = Math.min(proportionalWidth, maxWidth);
+            targetMaxWidth = Math.max(targetMaxWidth, resourceMaxWidth);
         }
 
         setConstraintMaxWidth(contentColumn, targetMaxWidth);
@@ -1706,50 +2188,55 @@ public class MainActivity extends AppCompatActivity {
         setConstraintMaxWidth(actionBar, targetMaxWidth);
     }
 
+    /**
+     * El reloj estaba limitado por el ancho de su tarjeta: hacerlo sólo más
+     * alto no agranda la imagen. En tablet vertical se le asigna un poco más
+     * de ancho; en el resto se restauran exactamente los pesos de RC7.5.
+     */
+    private void applyPortraitCardWeights(boolean tabletPortrait) {
+        LinearLayout.LayoutParams characterParams =
+                (LinearLayout.LayoutParams) characterCard.getLayoutParams();
+        LinearLayout.LayoutParams clockParams =
+                (LinearLayout.LayoutParams) clockCard.getLayoutParams();
+        float characterWeight = tabletPortrait ? 1.50f : 1.6875f;
+        float clockWeight = tabletPortrait ? 1.10f : 1.0f;
+        if (Math.abs(characterParams.weight - characterWeight) > 0.001f) {
+            characterParams.weight = characterWeight;
+            characterCard.setLayoutParams(characterParams);
+        }
+        if (Math.abs(clockParams.weight - clockWeight) > 0.001f) {
+            clockParams.weight = clockWeight;
+            clockCard.setLayoutParams(clockParams);
+        }
+    }
+
+    /** Repartir el espacio libre fuera del panel de palabras. */
+    private void applyFlexibleSpaceWeights(boolean roomyPortrait) {
+        setFlexibleSpaceWeight(topFlexibleSpace, roomyPortrait ? 0.50f : 0.55f);
+        setFlexibleSpaceWeight(bottomFlexibleSpace, roomyPortrait ? 0.50f : 0.45f);
+    }
+
+    private void setFlexibleSpaceWeight(View space, float weight) {
+        LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) space.getLayoutParams();
+        if (Math.abs(params.weight - weight) < 0.001f) {
+            return;
+        }
+        params.weight = weight;
+        space.setLayoutParams(params);
+    }
+
     private void setConstraintMaxWidth(View view, int widthPx) {
         ViewGroup.LayoutParams rawParams = view.getLayoutParams();
         if (!(rawParams instanceof ConstraintLayout.LayoutParams)) {
             return;
         }
-
         ConstraintLayout.LayoutParams params =
                 (ConstraintLayout.LayoutParams) rawParams;
-
         if (params.matchConstraintMaxWidth == widthPx) {
             return;
         }
-
         params.matchConstraintMaxWidth = widthPx;
         view.setLayoutParams(params);
-    }
-
-    private void setActionBarBottomMargin(int margin) {
-        ViewGroup.MarginLayoutParams params =
-                (ViewGroup.MarginLayoutParams) actionBar.getLayoutParams();
-
-        if (params.bottomMargin == margin) {
-            return;
-        }
-
-        params.bottomMargin = margin;
-        actionBar.setLayoutParams(params);
-    }
-
-    private void setContentVerticalBias(float bias) {
-        ViewGroup.LayoutParams rawParams = contentColumn.getLayoutParams();
-        if (!(rawParams instanceof ConstraintLayout.LayoutParams)) {
-            return;
-        }
-
-        ConstraintLayout.LayoutParams params =
-                (ConstraintLayout.LayoutParams) rawParams;
-
-        if (Math.abs(params.verticalBias - bias) < 0.001f) {
-            return;
-        }
-
-        params.verticalBias = bias;
-        contentColumn.setLayoutParams(params);
     }
 
     private void setViewHeight(View view, int height) {
@@ -1757,7 +2244,6 @@ public class MainActivity extends AppCompatActivity {
         if (params.height == height) {
             return;
         }
-
         params.height = height;
         view.setLayoutParams(params);
     }
@@ -1767,20 +2253,14 @@ public class MainActivity extends AppCompatActivity {
         if (params.width == size && params.height == size) {
             return;
         }
-
         params.width = size;
         params.height = size;
         view.setLayoutParams(params);
     }
 
     private void setTopCardHeight(int height) {
-        ViewGroup.LayoutParams characterParams = characterCard.getLayoutParams();
-        characterParams.height = height;
-        characterCard.setLayoutParams(characterParams);
-
-        ViewGroup.LayoutParams clockParams = clockCard.getLayoutParams();
-        clockParams.height = height;
-        clockCard.setLayoutParams(clockParams);
+        setViewHeight(characterCard, height);
+        setViewHeight(clockCard, height);
     }
 
     private void setupBackNavigation() {

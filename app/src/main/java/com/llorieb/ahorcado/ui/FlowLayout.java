@@ -13,8 +13,8 @@ import java.util.List;
  */
 public class FlowLayout extends ViewGroup {
 
-    private final int horizontalSpacing;
-    private final int verticalSpacing;
+    private int horizontalSpacing;
+    private int verticalSpacing;
 
     public FlowLayout(Context context) {
         this(context, null);
@@ -29,6 +29,18 @@ public class FlowLayout extends ViewGroup {
         float density = getResources().getDisplayMetrics().density;
         horizontalSpacing = (int) (10 * density + 0.5f);
         verticalSpacing = (int) (10 * density + 0.5f);
+    }
+
+    public void setItemSpacing(int horizontalSpacing, int verticalSpacing) {
+        int newHorizontal = Math.max(0, horizontalSpacing);
+        int newVertical = Math.max(0, verticalSpacing);
+        if (this.horizontalSpacing == newHorizontal
+                && this.verticalSpacing == newVertical) {
+            return;
+        }
+        this.horizontalSpacing = newHorizontal;
+        this.verticalSpacing = newVertical;
+        requestLayout();
     }
 
     @Override
@@ -83,10 +95,52 @@ public class FlowLayout extends ViewGroup {
     @Override
     protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
         int availableWidth = right - left - getPaddingLeft() - getPaddingRight();
+        int availableHeight = bottom - top - getPaddingTop() - getPaddingBottom();
+
+        // First calculate the real height of all wrapped rows. The word area
+        // has a fixed height in RC6, so centering here keeps short and long
+        // answers visually stable without moving the keyboard or top cards.
+        int totalRowsHeight = 0;
+        int lineWidth = 0;
+        int lineHeight = 0;
+        boolean hasLine = false;
+        int rowCount = 0;
+
+        for (int i = 0; i < getChildCount(); i++) {
+            View child = getChildAt(i);
+            if (child.getVisibility() == GONE) {
+                continue;
+            }
+
+            MarginLayoutParams lp = (MarginLayoutParams) child.getLayoutParams();
+            int childWidth = child.getMeasuredWidth() + lp.leftMargin + lp.rightMargin;
+            int childHeight = child.getMeasuredHeight() + lp.topMargin + lp.bottomMargin;
+            int prospective = hasLine ? lineWidth + horizontalSpacing + childWidth : childWidth;
+
+            if (hasLine && prospective > availableWidth) {
+                totalRowsHeight += lineHeight;
+                rowCount++;
+                lineWidth = childWidth;
+                lineHeight = childHeight;
+            } else {
+                lineWidth = prospective;
+                lineHeight = Math.max(lineHeight, childHeight);
+            }
+            hasLine = true;
+        }
+
+        if (hasLine) {
+            totalRowsHeight += lineHeight;
+            rowCount++;
+        }
+        if (rowCount > 1) {
+            totalRowsHeight += (rowCount - 1) * verticalSpacing;
+        }
+
+        int y = getPaddingTop() + Math.max(0, (availableHeight - totalRowsHeight) / 2);
         List<View> row = new ArrayList<>();
         int rowWidth = 0;
         int rowHeight = 0;
-        int y = getPaddingTop();
 
         for (int i = 0; i < getChildCount(); i++) {
             View child = getChildAt(i);
