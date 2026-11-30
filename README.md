@@ -33,6 +33,7 @@ Casi 30 años después, el proyecto vuelve como una aplicación móvil nativa, m
 <p align="center">
   <img src="docs/assets/screen-main.png" alt="Pantalla principal de Ahorcado" width="250">
   <img src="docs/assets/screen-playing.png" alt="Partida de Ahorcado" width="250">
+  <img src="docs/assets/screen-preferences.png" alt="Preferencias de categoría, tiempo e idioma" width="250">
   <img src="docs/assets/screen-game-over.png" alt="Fin de partida" width="250">
 </p>
 
